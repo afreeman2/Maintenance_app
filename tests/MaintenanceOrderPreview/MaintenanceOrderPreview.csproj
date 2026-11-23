@@ -24,7 +24,8 @@
     <StartupObject Condition="'$(RequestAppearanceProbe)' == 'true'">RequestAppearanceProbe</StartupObject>
     <StartupObject Condition="'$(ReportsProbe)' == 'true'">ReportsProbe</StartupObject>
     <StartupObject Condition="'$(DailyInspectionProbe)' == 'true'">DailyInspectionProbe</StartupObject>
-    <EnableDefaultCompileItems Condition="'$(DailyInspectionProbe)' == 'true' or '$(FlyoutProbe)' == 'true'">false</EnableDefaultCompileItems>
+    <StartupObject Condition="'$(RepairEnterProbe)' == 'true'">RepairEnterProbe</StartupObject>
+    <EnableDefaultCompileItems Condition="'$(DailyInspectionProbe)' == 'true' or '$(FlyoutProbe)' == 'true' or '$(RepairEnterProbe)' == 'true'">false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup Condition="'$(DailyInspectionProbe)' == 'true'">
     <!-- يعزل فحص النموذج عن فحوص قديمة لم تُحدّث بعد تعديلات نماذج المستخدم. -->
@@ -32,6 +33,10 @@
   </ItemGroup>
   <ItemGroup Condition="'$(FlyoutProbe)' == 'true'">
     <Compile Include="FlyoutProbe.cs"/>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RepairEnterProbe)' == 'true'">
+    <!-- فحص Enter مستقل كي لا يتأثر بفحوص الشاشات الأخرى. -->
+    <Compile Include="RepairEnterProbe.cs"/>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="DevExpress.Wpf.Grid.Core" Version="26.1.6" />

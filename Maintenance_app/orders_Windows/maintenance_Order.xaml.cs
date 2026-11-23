@@ -2066,6 +2066,15 @@ namespace Maintenance_app.orders_Windows
             }
 
             e.Handled = true;
+            // عند Enter يبقى التركيز داخل المحرر، ومع تعطيل التحقق أثناء الكتابة
+            // قد يظل النص ظاهرًا دون تحديث Text وEditValue. نعتمد التحرير أولًا
+            // ثم نترك فحص المطلوب والأطوال والقيم لأمر الإضافة أو التعديل نفسه.
+            // فشل اعتماد قيمة مقنّعة يمنع تنفيذ الأمر بقيمة قديمة محتفظ بها.
+            if (field is BaseEdit editor && !editor.DoValidate())
+            {
+                return;
+            }
+
             switch (field.Name)
             {
                 case "Text_emng_Search":

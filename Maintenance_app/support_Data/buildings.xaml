@@ -340,7 +340,7 @@ x:Class="Maintenance_app.support_Data.buildings"
                     </dxg:GridSearchControl.Tag>
                 </dxg:GridSearchControl>
             </Border>
-            <mah:Flyout Header="" IsModal="True" IsPinned="False" Position="Bottom" Theme="Light" x:Name="config_Nationalty" Margin="2,0,-5,-23" BorderThickness="2" HeaderTemplate="{StaticResource CustomHeaderTemplate}" Height="505" AreAnimationsEnabled="True" AnimateOpacity="False" VerticalAlignment="Bottom" d:IsHidden="True">
+            <mah:Flyout Header="" IsModal="True" IsPinned="False" Position="Bottom" Theme="Light" x:Name="config_Nationalty" Margin="2,0,-5,-23" BorderThickness="2" HeaderTemplate="{StaticResource CustomHeaderTemplate}" Height="505" AreAnimationsEnabled="True" AnimateOpacity="False" VerticalAlignment="Bottom">
                 <mah:Flyout.Background>
                     <SolidColorBrush Color="White" Opacity="0" />
                 </mah:Flyout.Background>

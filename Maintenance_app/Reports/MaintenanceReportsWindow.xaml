@@ -541,7 +541,8 @@
     <!-- التجميع بمفتاح الفرع يمنع دمج فرعين يحملان الاسم نفسه. -->
     <dxg:GridColumn x:Name="BranchGroupColumn" FieldName="BranchId" Header="الفرع" Visible="False" ShowInColumnChooser="False"/>
     <dxg:GridColumn x:Name="ReportNumberColumn" FieldName="Emergency_MaintenanceCosts_No" Header="رقم التكليف" HorizontalHeaderContentAlignment="Center" CellTemplate="{StaticResource Report.CenteredCell}" Width=".8*"/>
-    <dxg:GridColumn x:Name="ReportDateColumn" FieldName="T_Emergency_MaintenanceCost.Date_com" Header="التاريخ" HorizontalHeaderContentAlignment="Center" CellTemplate="{StaticResource Report.CenteredCell}" Width=".8*"/>
+    <dxg:GridColumn x:Name="ReportDateColumn" FieldName="T_Emergency_MaintenanceCost.Date_com" Header="التاريخ"
+                    HorizontalHeaderContentAlignment="Center" CellTemplate="{StaticResource Report.CenteredCell}" Width=".8*"/>
     <dxg:GridColumn x:Name="ReportBuildingColumn" FieldName="T_Emergency_MaintenanceCost.T_Build.Build" Header="المبنى" HorizontalHeaderContentAlignment="Center" CellTemplate="{StaticResource Report.CenteredCell}" Width="1.1*"/>
     <dxg:GridColumn x:Name="ReportServiceColumn" FieldName="T_Emergency_MaintenanceCost.T_Service.Serv_type" Header="نوع الخدمات" HorizontalHeaderContentAlignment="Center" CellTemplate="{StaticResource Report.CenteredCell}" Width="1*"/>
     <dxg:GridColumn x:Name="ReportTypeColumn" FieldName="T_Emergency_MaintenanceCost.MaintenanceTypeName" Header="نوع الصيانة" HorizontalHeaderContentAlignment="Center" CellTemplate="{StaticResource Report.CenteredCell}" Width=".9*"/>
