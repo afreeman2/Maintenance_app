@@ -25,9 +25,10 @@ internal static class Installation
     {
         await connection.OpenAsync();
         using var command = connection.CreateCommand();
+        // يتأكد الفحص من أعمدة الوجهة التي يعتمد عليها الترحيل والمخطط الحديث، بما فيها نطاق فرع الحسابات.
         command.CommandText = """
             SELECT CASE WHEN COL_LENGTH(N'dbo.T_Emergency_MaintenanceCosts', N'Serv_num') IS NOT NULL
-                         AND COL_LENGTH(N'dbo.T_Observer', N'User_id') IS NOT NULL
+                         AND COL_LENGTH(N'dbo.T_SystemUser', N'Branch_ID') IS NOT NULL
                          AND OBJECT_ID(N'dbo.T_SystemUser', N'U') IS NOT NULL
                          AND OBJECT_ID(N'dbo.T_Branch', N'U') IS NOT NULL
                         THEN 1 ELSE 0 END;
@@ -50,9 +51,8 @@ internal static class Installation
         if (reader.GetBoolean(0))
             return "سبق ترحيل قاعدة الوجهة بنجاح.";
 
-        return $"نُقل {reader.GetInt64(1):N0} تكليفًا و{reader.GetInt64(2):N0} حركة تدقيق. "
-             + $"حُفظت {reader.GetInt64(3):N0} حسابات أرشيفية معطّلة، "
-             + $"وأنواع {reader.GetInt64(4):N0} تكليفًا متعدد الأنواع.";
+        return $"نُقل {reader.GetInt64(1):N0} تكليفًا، "
+             + $"ورُصد {reader.GetInt64(4):N0} تكليفًا متعدد أنواع الخدمات.";
     }
 
     #endregion

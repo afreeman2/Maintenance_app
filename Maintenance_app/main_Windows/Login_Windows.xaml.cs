@@ -55,22 +55,18 @@ namespace Maintenance_app.main_Windows
                 await using var db = new Maintenance_DabaseContext(DbContextHelper.Options);
 
                 var branches = await db.T_Branches
-                    .Where(branch => branch.st == true)
                     .AsNoTracking()
                     .OrderBy(branch => branch.Branch)
                     .ThenBy(branch => branch.Branch_ID)
                     .ToListAsync();
 
-                // يبدأ الدخول باختيار الفرع؛ ولا تُحمّل الحسابات إلا بعد تحديده.
+                // تُعرض جميع الفروع في كل فتح، ثم يختار المستخدم فرعه دون استعادة اختيار سابق أو تصفية الحالة.
                 cboBranch.ItemsSource = branches;
+                cboBranch.SelectedItem = null;
                 cboUserFullName.ItemsSource = null;
                 users_list = new ObservableCollection<T_SystemUser>();
                 _branchLocations.Clear();
-
-                if (branches.Count == 1)
-                    cboBranch.SelectedItem = branches[0];
-                else
-                    cboBranch.Focus();
+                cboBranch.Focus();
 
             }
             catch (Exception ex)

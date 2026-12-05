@@ -48,8 +48,8 @@ try {
         }
     }
 
-    # يفشل بناء الحزمة عند فقدان أحد قوالب الطباعة التي تُقرأ أثناء التشغيل.
-    foreach ($report in 'Maint_grop.rdlc', 'Maint_grop_date.rdlc', 'Maint_grop_Build.rdlc', 'new_Daly_Check.rdlc', 'new_Daly_Check_serv.rdlc', 'chart_report.repx',
+    # يتحقق من قوالب الطباعة المستخدمة فعليًا؛ قوالب الفحص اليومي القديمة RDLC استُبدلت بنسخ REPX.
+    foreach ($report in 'Maint_grop.rdlc', 'Maint_grop_date.rdlc', 'Maint_grop_Build.rdlc', 'chart_report.repx',
                          'Mainte_Report.repx', 'parts.repx', 'Done_Mainte_Report.repx', 'new_Daly_Check.repx', 'new_Daly_Check_serv.repx') {
         if (-not (Test-Path -LiteralPath (Join-Path $app ('Reports\' + $report)))) {
             throw "Missing report: $report"

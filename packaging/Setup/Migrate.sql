@@ -12,26 +12,55 @@ EXEC @lock = sys.sp_getapplock @Resource = N'Maintenance.Setup.Migration',
     @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 30000;
 IF @lock < 0 THROW 51000, N'هناك عملية ترحيل أخرى قيد التنفيذ.', 1;
 
-IF OBJECT_ID(N'dbo.SetupLegacyMigration', N'U') IS NOT NULL
+-- وجود جدول سجل فارغ لا يعني اكتمال النقل؛ ننشئه عند الحاجة ثم نتحقق من وجود سجل نجاح فعلي.
+IF OBJECT_ID(N'dbo.SetupLegacyMigration', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.SetupLegacyMigration
+    (
+        CompletedAt datetime2(0) NOT NULL, Orders bigint NOT NULL, AuditRows bigint NOT NULL,
+        ArchivedUsers bigint NOT NULL, MultiServiceOrders bigint NOT NULL,
+        ArchivedParts bigint NOT NULL, ArchivedDetails bigint NOT NULL
+    );
+END;
+
+IF EXISTS (SELECT 1 FROM dbo.SetupLegacyMigration)
 BEGIN
     COMMIT;
-    SELECT CAST(1 AS bit) AS AlreadyMigrated, Orders, AuditRows, ArchivedUsers,
-           MultiServiceOrders, ArchivedParts, ArchivedDetails FROM dbo.SetupLegacyMigration;
+    SELECT TOP (1) CAST(1 AS bit) AS AlreadyMigrated, Orders, AuditRows, ArchivedUsers,
+           MultiServiceOrders, ArchivedParts, ArchivedDetails
+    FROM dbo.SetupLegacyMigration
+    ORDER BY CompletedAt DESC;
     RETURN;
 END;
 
 IF DB_ID(N'Cont_maint') IS NULL
     THROW 51000, N'قاعدة Cont_maint غير موجودة أو غير متاحة على الخادم المحدد.', 1;
 
+-- تُنسب حسابات المصدر إلى الفرع الوحيد المسجل فيه؛ لا نخترع رقم فرع عند غياب سجل واضح.
+DECLARE @legacyBranchId smallint, @legacyBranchCount bigint;
+SELECT @legacyBranchCount = COUNT_BIG(*), @legacyBranchId = MIN(Branch_ID)
+FROM Cont_maint.dbo.T_Branch;
+IF @legacyBranchCount <> 1
+    THROW 51000, N'يجب أن يحتوي جدول T_Branch في Cont_maint على فرع واحد فقط لترحيل المستخدمين.', 1;
+IF NOT EXISTS (SELECT 1 FROM dbo.T_Branch WHERE Branch_ID = @legacyBranchId)
+    THROW 51000, N'رقم الفرع الموجود في Cont_maint غير موجود في T_Branch بالوجهة. أضف الفرع يدويًا ثم أعد المحاولة.', 1;
+
+-- قد تبقى جداول مساعدة فارغة من محاولة قديمة؛ نعيد استخدامها، ونرفض أي بيانات جزئية قبل البدء.
+IF OBJECT_ID(N'dbo.SetupLegacyServiceTypes', N'U') IS NOT NULL
+   AND EXISTS (SELECT 1 FROM dbo.SetupLegacyServiceTypes)
+    THROW 51000, N'جدول SetupLegacyServiceTypes يحتوي بيانات دون سجل اكتمال؛ راجع قاعدة الوجهة قبل إعادة الترحيل.', 1;
+IF OBJECT_ID(N'dbo.SetupLegacyMissingEmployees', N'U') IS NOT NULL
+   AND EXISTS (SELECT 1 FROM dbo.SetupLegacyMissingEmployees)
+    THROW 51000, N'جدول SetupLegacyMissingEmployees يحتوي بيانات دون سجل اكتمال؛ راجع قاعدة الوجهة قبل إعادة الترحيل.', 1;
+
 -- ترتيب النقل يحترم المفاتيح الخارجية ويُبقي جميع القيود فعّالة.
 DECLARE @tables table (Position int IDENTITY PRIMARY KEY, Name sysname);
 INSERT @tables (Name) VALUES
-(N'T_Branch'), (N'T_Locations'), (N'T_Build'), (N'T_Service'), (N'T_Employe'),
-(N'T_Manage'), (N'T_Section'), (N'T_SystemUser'), (N'T_Maintenance_request_Users'),
-(N'T_Maintenance_Request'), (N'T_Mangment_Request'), (N'T_ManNotifs'), (N'T_ManNofiusers'),
-(N'T_Notifi'), (N'T_Notif_Action'), (N'T_Notif_Action_Users'), (N'T_MaintenanceCosts'),
+(N'T_Locations'), (N'T_Build'), (N'T_Service'), (N'T_Employe'),
+(N'T_Manage'), (N'T_Section'), (N'T_SystemUser'), (N'T_ManNotifs'), (N'T_ManNofiusers'),
+(N'T_Notifi'), (N'T_MaintenanceCosts'),
 (N'T_Emergency_MaintenanceCosts'), (N'T_Emergency_MaintenanceCosts_Services'),
-(N'T_MaintenanceCosts_Parts'), (N'T_Emp_Maint'), (N'T_FinishedMaintenance'), (N'T_Observer');
+(N'T_MaintenanceCosts_Parts'), (N'T_Emp_Maint'), (N'T_FinishedMaintenance');
 
 DECLARE @name sysname, @sql nvarchar(max), @message nvarchar(2048), @i int = 1;
 DECLARE @archiveParts sysname = N'Backup_OrphanParts_20261030',
@@ -73,6 +102,8 @@ FROM #Services
 GROUP BY Location, Location_ID, Branch_ID, Emergency_MaintenanceCosts_No
 HAVING COUNT(DISTINCT Serv_num) > 1;
 
+IF OBJECT_ID(N'dbo.SetupLegacyServiceTypes', N'U') IS NULL
+BEGIN
 CREATE TABLE dbo.SetupLegacyServiceTypes
 (
     DetailID bigint NOT NULL PRIMARY KEY, Location nvarchar(200) NOT NULL,
@@ -80,6 +111,7 @@ CREATE TABLE dbo.SetupLegacyServiceTypes
     OrderNo bigint NOT NULL, Serv_num smallint NOT NULL, IsSelected bit NOT NULL,
     HasOrder bit NOT NULL
 );
+END;
 -- نوثّق كل بند من التكليفات متعددة الأنواع، ونحفظ النوع الأصلي للبنود اليتيمة أيضًا.
 INSERT dbo.SetupLegacyServiceTypes
 SELECT d.ID, d.Location, d.Location_ID, d.Branch_ID, d.Emergency_MaintenanceCosts_No,
@@ -97,14 +129,19 @@ WHERE m.Emergency_MaintenanceCosts_No IS NOT NULL OR h.Emergency_MaintenanceCost
 -- نحفظ معرف الموظف المفقود ونترك علاقته الاختيارية فارغة حتى يمكن استعادتها عند توفر بياناته.
 SELECT h.Location COLLATE DATABASE_DEFAULT AS Location, h.Location_ID, h.Branch_ID,
        h.Emergency_MaintenanceCosts_No AS OrderNo, h.Employe_ID
-INTO dbo.SetupLegacyMissingEmployees
+INTO #MissingEmployees
 FROM Cont_maint.dbo.T_Emergency_MaintenanceCosts AS h
 WHERE h.Employe_ID IS NOT NULL AND NOT EXISTS
     (SELECT 1 FROM Cont_maint.dbo.T_Employe AS e
      WHERE e.Location=h.Location AND e.Location_ID=h.Location_ID AND e.Branch_ID=h.Branch_ID
        AND e.Employe_ID=h.Employe_ID);
+IF OBJECT_ID(N'dbo.SetupLegacyMissingEmployees', N'U') IS NULL
+    SELECT * INTO dbo.SetupLegacyMissingEmployees FROM #MissingEmployees;
+ELSE
+    INSERT dbo.SetupLegacyMissingEmployees (Location, Location_ID, Branch_ID, OrderNo, Employe_ID)
+    SELECT Location, Location_ID, Branch_ID, OrderNo, Employe_ID FROM #MissingEmployees;
 
-DECLARE @archivedUsers bigint = 0, @archivedParts bigint = 0, @archivedDetails bigint = 0;
+DECLARE @archivedParts bigint = 0, @archivedDetails bigint = 0;
 DECLARE @columns nvarchar(max), @values nvarchar(max), @join nvarchar(max), @filter nvarchar(max),
         @target nvarchar(300), @source nvarchar(300), @archive nvarchar(300),
         @identity bit, @actual bigint, @expected bigint, @archived bigint;
@@ -119,13 +156,13 @@ BEGIN
     SET @archive = NULL;
     SET @archived = 0;
 
-    -- أسماء أعمدة الوجهة هي المرجع. عمودا النوع والمستخدم لهما تحويل صريح.
+    -- أسماء أعمدة الوجهة هي المرجع، ويُنقل نوع الخدمة إلى رأس التكليف من أول بند.
     SELECT @columns = STRING_AGG(CONVERT(nvarchar(max), QUOTENAME(c.name)), N',')
                       WITHIN GROUP (ORDER BY c.column_id),
            @values = STRING_AGG(CONVERT(nvarchar(max),
-                     CASE WHEN @name = N'T_Emergency_MaintenanceCosts' AND c.name = N'Serv_num' THEN N'd.Serv_num'
-                          WHEN @name = N'T_Emergency_MaintenanceCosts' AND c.name = N'Employe_ID' THEN N'e.Employe_ID'
-                          WHEN @name = N'T_Observer' AND c.name = N'User_id' THEN N'u.User_ID'
+                      CASE WHEN @name = N'T_Emergency_MaintenanceCosts' AND c.name = N'Serv_num' THEN N'd.Serv_num'
+                           WHEN @name = N'T_Emergency_MaintenanceCosts' AND c.name = N'Employe_ID' THEN N'e.Employe_ID'
+                           WHEN @name = N'T_SystemUser' AND c.name = N'Branch_ID' THEN N'@LegacyBranchId'
                           ELSE N's.' + QUOTENAME(c.name) END), N',')
                      WITHIN GROUP (ORDER BY c.column_id),
            @identity = CONVERT(bit, MAX(CONVERT(int, c.is_identity)))
@@ -138,30 +175,6 @@ BEGIN
             AND d.Branch_ID=s.Branch_ID AND d.Emergency_MaintenanceCosts_No=s.Emergency_MaintenanceCosts_No
             LEFT JOIN dbo.T_Employe AS e ON e.Location=s.Location COLLATE DATABASE_DEFAULT
             AND e.Location_ID=s.Location_ID AND e.Branch_ID=s.Branch_ID AND e.Employe_ID=s.Employe_ID';
-
-    IF @name = N'T_Observer'
-    BEGIN
-        -- نرفض الالتباس بدل إسناد حركة التدقيق إلى مستخدم غير صحيح.
-        IF EXISTS (SELECT 1 FROM dbo.T_SystemUser GROUP BY TRIM(User_Name) HAVING COUNT_BIG(*) > 1)
-            THROW 51000, N'أسماء مستخدمين متطابقة في المصدر تمنع ربط سجل التدقيق.', 1;
-
-        ;WITH AuditNames AS
-        (
-            SELECT DISTINCT TRIM(User_Nam) COLLATE DATABASE_DEFAULT AS UserName
-            FROM Cont_maint.dbo.T_Observer
-        )
-        INSERT dbo.T_SystemUser
-            (User_Name, PassWord, Date_Modify, st, pass_st, fordon, IsSound,
-             formaint, foremp, forservices, forbuild, forlocation, mang_check, foruser,
-             formangreq, branch_report, formaintrepo)
-        SELECT a.UserName, CONVERT(nvarchar(64), CRYPT_GEN_RANDOM(32), 2), CONVERT(date, SYSUTCDATETIME()),
-               0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-        FROM AuditNames AS a
-        WHERE NOT EXISTS (SELECT 1 FROM dbo.T_SystemUser AS u WHERE TRIM(u.User_Name) = a.UserName);
-        SET @archivedUsers = @@ROWCOUNT;
-        SET @join = N' LEFT JOIN dbo.T_SystemUser AS u
-            ON TRIM(u.User_Name)=TRIM(s.User_Nam) COLLATE DATABASE_DEFAULT';
-    END;
 
     IF @name IN (N'T_Emergency_MaintenanceCosts_Services', N'T_MaintenanceCosts_Parts')
     BEGIN
@@ -189,8 +202,9 @@ BEGIN
         + N'INSERT ' + @target + N' (' + @columns + N') SELECT ' + @values + N' FROM '
         + @source + N' AS s' + @join + @filter + N'; SET @actual=ROWCOUNT_BIG();'
         + CASE WHEN @identity = 1 THEN N'SET IDENTITY_INSERT ' + @target + N' OFF;' ELSE N'' END;
-    EXEC sys.sp_executesql @sql, N'@expected bigint OUTPUT, @actual bigint OUTPUT',
-         @expected OUTPUT, @actual OUTPUT;
+    EXEC sys.sp_executesql @sql,
+         N'@expected bigint OUTPUT, @actual bigint OUTPUT, @LegacyBranchId smallint',
+         @expected OUTPUT, @actual OUTPUT, @LegacyBranchId = @legacyBranchId;
     IF @actual + @archived <> @expected
     BEGIN
         SET @message = N'عدد السجلات المنقولة لا يطابق المصدر في ' + @name + N'.';
@@ -200,15 +214,9 @@ BEGIN
 END;
 
 -- لا تظهر علامة الاكتمال إلا بعد نجاح نقل البيانات كلها.
-CREATE TABLE dbo.SetupLegacyMigration
-(
-    CompletedAt datetime2(0) NOT NULL, Orders bigint NOT NULL, AuditRows bigint NOT NULL,
-    ArchivedUsers bigint NOT NULL, MultiServiceOrders bigint NOT NULL,
-    ArchivedParts bigint NOT NULL, ArchivedDetails bigint NOT NULL
-);
 INSERT dbo.SetupLegacyMigration
 SELECT SYSUTCDATETIME(), (SELECT COUNT_BIG(*) FROM dbo.T_Emergency_MaintenanceCosts),
-    (SELECT COUNT_BIG(*) FROM dbo.T_Observer), @archivedUsers,
+    0, 0,
     (SELECT COUNT_BIG(*) FROM #MultiService AS m WHERE EXISTS
         (SELECT 1 FROM dbo.T_Emergency_MaintenanceCosts AS h
          WHERE h.Location=m.Location AND h.Location_ID=m.Location_ID AND h.Branch_ID=m.Branch_ID
