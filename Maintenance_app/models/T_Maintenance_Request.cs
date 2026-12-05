@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Maintenance_app.Models;
+namespace Maintenance_app.models;
 
 public partial class T_Maintenance_Request
 {

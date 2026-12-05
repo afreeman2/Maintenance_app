@@ -10,7 +10,8 @@ using Maintenance.Shared;
 using Maintenance_app.Accounts;
 using Maintenance_app.dataSet;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
+using Maintenance_app.Reports;
 using Maintenance_app.viewo_Model;
 using Microsoft.EntityFrameworkCore;
 using System.Collections;
@@ -102,7 +103,8 @@ namespace Maintenance_app.orders_Windows
         {
             customContext = source is not null;
             contextFactory = source ?? CreateDefaultContext;
-            Store = new MaintenanceOrderEfStore(contextFactory);
+            // يربط قراءة التكليفات وحفظها بفرع الحساب الذي اجتاز شاشة الدخول.
+            Store = new MaintenanceOrderEfStore(contextFactory, App.Branch_ID);
             InitializeComponent();
             ApplyResponsiveLayout(1080);
             DataContext = State;
@@ -212,6 +214,13 @@ namespace Maintenance_app.orders_Windows
 
             catch (Exception ex)
             {
+                // تُغلق بطاقة طلب تغيّرت حالته أثناء الفتح؛ يحدّث مالك النافذة مركز الإشعارات بعد الإغلاق.
+                if (RequestId.HasValue && ex is InvalidOperationException
+                    && ex.Message == "الطلب أُلغي أو رُبط بتكليف؛ حدّث الإشعارات.")
+                {
+                    Close();
+                    return;
+                }
                 ShowError("تعذّر تحميل القوائم. " + ex.Message);
             }
         }
@@ -226,13 +235,14 @@ namespace Maintenance_app.orders_Windows
             }
 
             await using Maintenance_DabaseContext db = CreateContext();
-            Replace(State.Buildings, await db.T_Builds.AsNoTracking().OrderBy(x => x.Build).ToListAsync());
-            var employees = await db.T_Employes.AsNoTracking().OrderBy(x => x.Emp_Name).ToListAsync();
+            // تعرض قوائم الإدخال والبحث بيانات الفرع المسجل دخوله فقط.
+            Replace(State.Buildings, await db.T_Builds.AsNoTracking().Where(x => x.Branch_ID == App.Branch_ID).OrderBy(x => x.Build).ToListAsync());
+            var employees = await db.T_Employes.AsNoTracking().Where(x => x.Branch_ID == App.Branch_ID).OrderBy(x => x.Emp_Name).ToListAsync();
             Replace(State.Employees, employees.Where(x => x.Adje == 0 || x.Adje == 2));
             Replace(State.SearchEmployees, employees);
-            Replace(State.Services, await db.T_Services.AsNoTracking().OrderBy(x => x.Serv_type).ToListAsync());
-            Replace(State.Managements, await db.T_Manages.AsNoTracking().OrderBy(x => x.Manag).ToListAsync());
-            Replace(State.AllDepartments, await db.T_Sections.AsNoTracking().OrderBy(x => x.Secti).ToListAsync());
+            Replace(State.Services, await db.T_Services.AsNoTracking().Where(x => x.Branch_ID == App.Branch_ID).OrderBy(x => x.Serv_type).ToListAsync());
+            Replace(State.Managements, await db.T_Manages.AsNoTracking().Where(x => x.Branch_ID == App.Branch_ID).OrderBy(x => x.Manag).ToListAsync());
+            Replace(State.AllDepartments, await db.T_Sections.AsNoTracking().Where(x => x.Branch_ID == App.Branch_ID).OrderBy(x => x.Secti).ToListAsync());
             State.FilterDepartments(null);
         }
 
@@ -265,7 +275,11 @@ namespace Maintenance_app.orders_Windows
         {
             if (RequestId is not long requestId) return;
             await using var db = CreateContext();
-            var request = await db.T_Notif_Action_Users.AsNoTracking().SingleOrDefaultAsync(x => x.ID == requestId);
+            // نربط الطلب بحساب تطبيق طلب الصيانة لمعرفة فرعه المسجل.
+            var request = await (from item in db.T_Notif_Action_Users.AsNoTracking()
+                                 join user in db.T_Maintenance_request_Users.AsNoTracking() on item.User_ID equals user.User_ID
+                                 where item.ID == requestId && user.Branch_ID == App.Branch_ID
+                                 select item).SingleOrDefaultAsync();
             // نتحقق من الحالة المحفوظة لأن البطاقة قد تكون مفتوحة لدى أكثر من مستخدم.
             if (request is null || !RequestProtocol.CanAssign(request.OP_ID, request.MaintenanceCosts_No))
                 throw new InvalidOperationException("الطلب أُلغي أو رُبط بتكليف؛ حدّث الإشعارات.");
@@ -616,7 +630,9 @@ namespace Maintenance_app.orders_Windows
             {
                 await using Maintenance_DabaseContext db = CreateContext();
                 // استبعاد التكليف المنتهي سواء سجلت حالته في الرأس أو وُجد له تقرير إنهاء.
-                var query = db.T_Emergency_MaintenanceCosts.AsNoTracking().Where(x => x.Emergency_MaintenanceCosts_ST == false && !x.T_FinishedMaintenances.Any());
+                // نطاق الفرع يفرضه حساب الدخول قبل أي شرط اختياري من مرشحات البحث.
+                var query = db.T_Emergency_MaintenanceCosts.AsNoTracking().Where(x => x.Branch_ID == App.Branch_ID
+                    && x.Emergency_MaintenanceCosts_ST == false && !x.T_FinishedMaintenances.Any());
                 if (number is not null)
                 {
                     query = query.Where(x => x.Emergency_MaintenanceCosts_No == number);
@@ -689,6 +705,8 @@ namespace Maintenance_app.orders_Windows
         // تحميل الرأس والفنيين والبنود والمواد، ثم تحويل النافذة من وضع الإدراج إلى التعديل.
         public async Task LoadOrderAsync(OrderSearchRow row, bool readOnly = false)
         {
+            if (row.BranchId != App.Branch_ID)
+                throw new InvalidOperationException("لا يمكن فتح تكليف تابع لفرع آخر.");
             ClearInputErrors();
             MaintenanceOrderKey key = new MaintenanceOrderKey(row.Location, row.LocationId, row.BranchId, row.Number);
             T_Emergency_MaintenanceCost order = await Store.LoadAsync(key, allowFinished: readOnly);
@@ -753,8 +771,38 @@ namespace Maintenance_app.orders_Windows
             try
             {
                 mybo.IsEnabled = false;
+                // شاشة المباني المعتمدة تحتوي على القائمة والإضافة والحذف، وتكتب ضمن موقع الفرع المسجل دخوله.
+                if (action == "Buildings")
+                {
+                    var previousBuilding = Combo_Buildings.SelectedItem as T_Build;
+                    var previousKey = previousBuilding is null
+                        ? ((string Build, string Location, short LocationId, short BranchId)?)null
+                        : (previousBuilding.Build, previousBuilding.Location, previousBuilding.Location_ID, previousBuilding.Branch_ID);
+                    var existingBuildings = State.Buildings
+                        .Select(item => (item.Build, item.Location, item.Location_ID, item.Branch_ID))
+                        .ToHashSet();
+
+                    // نفتح شاشة إدارة المباني الموجودة، ثم نعيد قراءة قائمة الفرع بعد إغلاقها.
+                    var buildingWindow = new Maintenance_app.support_Data.buildings { Owner = this };
+                    buildingWindow.ShowDialog();
+                    await LoadLookupsAsync();
+
+                    // نختار المبنى الجديد إن أُضيف، وإلا نعيد الاختيار السابق بعد تحديث عناصر القائمة.
+                    var addedBuilding = State.Buildings.FirstOrDefault(item =>
+                        !existingBuildings.Contains((item.Build, item.Location, item.Location_ID, item.Branch_ID)));
+                    var buildingToSelect = addedBuilding ?? (previousKey is { } key
+                        ? State.Buildings.FirstOrDefault(item => item.Build == key.Build && item.Location == key.Location
+                            && item.Location_ID == key.LocationId && item.Branch_ID == key.BranchId)
+                        : null);
+                    if (buildingToSelect is not null)
+                        Combo_Buildings.EditValue = buildingToSelect;
+
+                    return;
+                }
+
                 await using Maintenance_DabaseContext db = CreateContext();
-                var locations = await db.T_Locations.AsNoTracking().Include(x => x.Branch).OrderBy(x => x.Location).ToListAsync();
+                var locations = await db.T_Locations.AsNoTracking().Where(x => x.Branch_ID == App.Branch_ID)
+                    .Include(x => x.Branch).OrderBy(x => x.Location).ToListAsync();
                 bool editing = Config_Service_Windows.IsOpen;
                 var selected = (editing ? Combo_Management_Update : Combo_Management).SelectedItem as T_Manage;
                 var dialog = new OrderLookupWindow(action, locations, State.Managements.ToList(), Combo_Buildings.SelectedItem as T_Build, selected, CreateContext)
@@ -1205,11 +1253,11 @@ namespace Maintenance_app.orders_Windows
 
             MaintenanceOrderDraft draft = new MaintenanceOrderDraft(building, DateOnly.FromDateTime(date), inspector, (short)Doc_Type.SelectedIndex, service, technicians, State.Repairs.ToList(), State.Parts.ToList(), CurrentUserId, RequestId);
             // التحقق الأخير يشمل التاريخ والفنيين والبنود وتوافق الموقع والفرع وصحة الكميات والأسعار.
-            MaintenanceOrderEfStore.Validate(draft);
+                MaintenanceOrderEfStore.Validate(draft, App.Branch_ID);
             return draft;
         }
 
-        // عرض رقم مقترح بحسب المستخدم والسنة؛ يعاد حساب الرقم داخل معاملة الإدراج لتجنب التعارض.
+        // عرض الرقم المقترح وفق آخر تسلسل لفرع جلسة الدخول؛ ويعاد حسابه داخل معاملة الإدراج.
         private async Task get_id()
         {
             if (CurrentUserId > 0 && HasConnection)
@@ -1345,7 +1393,9 @@ namespace Maintenance_app.orders_Windows
             }
 
             await using Maintenance_DabaseContext db = CreateContext();
-            var query = db.T_Emergency_MaintenanceCosts.AsNoTracking().Where(x => x.Emergency_MaintenanceCosts_No == number);
+            // حتى البحث المباشر برقم معروف لا يستطيع فتح تكليف من فرع مختلف.
+            var query = db.T_Emergency_MaintenanceCosts.AsNoTracking()
+                .Where(x => x.Branch_ID == App.Branch_ID && x.Emergency_MaintenanceCosts_No == number);
             if (Combo_Buildings.SelectedItem is T_Build building)
             {
                 query = query.Where(x => x.Location == building.Location && x.Location_ID == building.Location_ID && x.Branch_ID == building.Branch_ID);
@@ -1772,12 +1822,13 @@ namespace Maintenance_app.orders_Windows
                 {
                     DataRow row = dataSet.DataTable1.NewRow();
                     
-                    row["DataColumn29"] = order.Branch_ID==21 ?"ادارة الشؤون الادارية والخدمات" : "قسم الشؤون الادارية والخدمات";
-                    row["DataColumn27"] = order.Branch_ID == 21 ? "قسم الصيانة والخدمات / وحدة شؤون الخدمات" : "وحدة الخدمات والعلاقات";
-                    row["DataColumn15"] = order.Branch_ID == 21 ? "رئيس وحدة شؤون الخدمات" : "رئيس وحدة الخدمات والعلاقات";
-                    row["DataColumn16"] = order.Branch_ID == 21 ? "رئيس قسم الخدمات والصيانة" : "رئيس قسم الشؤون الإدارية والخدمات";
-                    row["DataColumn26"] = order.Branch_ID == 21 ? "الادارة او القسم" : "القسم او الوحدة";
-                    row["DataColumn25"] = order.Branch_ID == 21 ? "القسم او الوحدة" : "القسم او الوحدة";
+                    var reportTitles = MaintenanceBranchReportHeader.ForBranch(order.Branch_ID);
+                    row["DataColumn29"] = reportTitles.Unit;
+                    row["DataColumn27"] = reportTitles.Department;
+                    row["DataColumn15"] = reportTitles.DepartmentSignature;
+                    row["DataColumn16"] = reportTitles.UnitSignature;
+                    row["DataColumn26"] = MaintenanceBranchReportHeader.IsGeneralAdministration(order.Branch_ID) ? "الادارة او القسم" : "القسم او الوحدة";
+                    row["DataColumn25"] = "القسم او الوحدة";
 
                     row["DataColumn1"] = order.T_Service.Serv_type;
 
@@ -1803,7 +1854,7 @@ namespace Maintenance_app.orders_Windows
                             ? ""
                             : $"{(technicians.Count > 1 ? "السادة:" : "السيد:")} " +
                               $"{string.Join(" و ", technicians)} " +
-                              $"{(technicians.Count > 1 ? "التابعون" : "التابع")} {(order.Branch_ID == 21 ? "لوحدة شؤون الخدمات بقسم الصيانة و الخدمات / بادارة الشؤون الادارية والخدمات" : "لوحدة الخدمات والعلاقات / بقسم الشؤون الادارية والخدمات")}";
+                              $"{(technicians.Count > 1 ? "التابعون" : "التابع")} {MaintenanceBranchReportHeader.TechnicianAffiliation(order.Branch_ID)}";
 
                     row["DataColumn2"] =
                         line.Maint_Type is >= 0 and < 4

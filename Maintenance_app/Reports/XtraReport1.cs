@@ -14,7 +14,6 @@ namespace Maintenance_app.Reports
         public XtraReport1()
         {
             InitializeComponent();
- 
         }
 
      

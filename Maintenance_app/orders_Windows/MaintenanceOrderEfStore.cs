@@ -1,5 +1,5 @@
 ﻿using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.Notifications;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
@@ -26,8 +26,28 @@ public sealed record MaintenanceOrderDraft(
 /// عمليات حفظ التكليف الأصلية باستخدام EF Core، وتشمل الرأس والملحقات والتنبيهات وحالة الطلب.
 /// تنشئ كل عملية سياقًا مستقلًا، وتستخدم عمليات الكتابة معاملة لاعتماد التغييرات معًا أو التراجع عنها.
 /// </summary>
-public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> createContext)
+public sealed class MaintenanceOrderEfStore
 {
+    #region إنشاء المخزن وتحديد نطاق الفرع
+
+    private readonly Func<Maintenance_DabaseContext> createContext;
+    private readonly short? branchScope;
+
+    // يربط عمليات شاشة التكليف بفرع جلسة الدخول؛ null يبقى متاحًا للفحوص المعزولة القديمة.
+    public MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> createContext, short? branchId = null)
+    {
+        this.createContext = createContext;
+        branchScope = branchId is > 0 ? branchId : null;
+    }
+
+    // يمنع تحميل أو تعديل تكليف يحمل مفتاح فرع غير فرع الجلسة الحالية.
+    private void EnsureBranchScope(MaintenanceOrderKey key)
+    {
+        if (branchScope is short requiredBranch && key.BranchId != requiredBranch)
+            throw new InvalidOperationException("لا يمكن الوصول إلى تكليف تابع لفرع آخر.");
+    }
+
+    #endregion
 
     #region استعلامات الرأس والملحقات بالمفتاح المركب
 
@@ -54,9 +74,11 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     #region التحقق من بيانات التكليف
 
     // فحص قواعد الحفظ قبل الكتابة: المستخدم والتاريخ والاختيارات ونطاق الموقع وصحة البنود والأسعار.
-    public static void Validate(MaintenanceOrderDraft draft)
+    public static void Validate(MaintenanceOrderDraft draft, short? requiredBranchId = null)
     {
         if (draft.UserId <= 0) throw new InvalidOperationException("يجب تسجيل الدخول قبل حفظ التكليف.");
+        if (requiredBranchId is short branchId && draft.Building.Branch_ID != branchId)
+            throw new InvalidOperationException("المبنى لا يتبع الفرع الذي سجّل الدخول.");
         if (draft.Date > DateOnly.FromDateTime(DateTime.Today))
             throw new InvalidOperationException("خطأ تاريخ التكليف في المستقبل");
         if (draft.Type is < 0 or > 2) throw new InvalidOperationException("يجب إختيار نوع الصيانة");
@@ -96,22 +118,40 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     public async Task<long> NextNumberAsync(int userId, int year)
     {
         await using var db = createContext();
-        return await NextNumberAsync(db, userId, year);
+        short? selectedBranch = branchScope ?? (App.Branch_ID > 0 ? App.Branch_ID : null);
+        return await NextNumberAsync(db, userId, selectedBranch, year);
     }
-    // صيغة الرقم: معرّف المستخدم ثم السنة ثم تسلسل من خمس خانات؛ مثال التسلسل الأول 00001.
-    private static async Task<long> NextNumberAsync(Maintenance_DabaseContext db, int userId, int year)
+    // صيغة الرقم تبقى معرّف المستخدم ثم السنة وخمس خانات؛ مصدر التسلسل يصبح الفرع والسنة.
+    private static async Task<long> NextNumberAsync(Maintenance_DabaseContext db, int userId, short? branchId, int year)
     {
         if (userId <= 0) throw new InvalidOperationException("يجب تسجيل الدخول قبل ترقيم التكليف.");
-        string prefix = userId.ToString(CultureInfo.InvariantCulture) + year.ToString(CultureInfo.InvariantCulture);
-        long? last = await db.T_Emergency_MaintenanceCosts.Where(x => x.User_ID == userId && x.Date_Modify.Year == year)
-            .MaxAsync(x => (long?)x.Emergency_MaintenanceCosts_No);
-        long sequence = 1;
-        if (last is not null)
+        string prefix = (branchId is short currentBranch
+                ? currentBranch.ToString(CultureInfo.InvariantCulture)
+                : userId.ToString(CultureInfo.InvariantCulture))
+            + year.ToString(CultureInfo.InvariantCulture);
+        long sequence;
+        if (branchId is short selectedBranch)
         {
-            string text = last.Value.ToString(CultureInfo.InvariantCulture);
-            if (!text.StartsWith(prefix, StringComparison.Ordinal) || text.Length != prefix.Length + 5)
-                throw new InvalidOperationException("صيغة آخر رقم تكليف لا تطابق ترقيم المستخدم والسنة؛ راجع الرقم قبل الحفظ.");
-            sequence = long.Parse(text[prefix.Length..], CultureInfo.InvariantCulture) + 1;
+            // يؤخذ أكبر جزء تسلسلي من تكليفات الفرع والسنة مهما كان المستخدم الذي أنشأها.
+            long? lastSequence = await db.T_Emergency_MaintenanceCosts
+                .Where(x => x.Branch_ID == selectedBranch && x.Date_Modify.Year == year)
+                .MaxAsync(x => (long?)(x.Emergency_MaintenanceCosts_No % 100_000));
+            sequence = (lastSequence ?? 0) + 1;
+        }
+        else
+        {
+            // توافق لمسارات الفحص القديمة التي تعمل بلا جلسة دخول، مع الإبقاء على صيغة الأرقام السابقة.
+            long? last = await db.T_Emergency_MaintenanceCosts
+                .Where(x => x.User_ID == userId && x.Date_Modify.Year == year)
+                .MaxAsync(x => (long?)x.Emergency_MaintenanceCosts_No);
+            sequence = 1;
+            if (last is not null)
+            {
+                string text = last.Value.ToString(CultureInfo.InvariantCulture);
+                if (!text.StartsWith(prefix, StringComparison.Ordinal) || text.Length != prefix.Length + 5)
+                    throw new InvalidOperationException("صيغة آخر رقم تكليف لا تطابق ترقيم المستخدم والسنة؛ راجع الرقم قبل الحفظ.");
+                sequence = long.Parse(text[prefix.Length..], CultureInfo.InvariantCulture) + 1;
+            }
         }
         if (sequence > 99999) throw new InvalidOperationException("تم بلوغ الحد السنوي لترقيم التكليفات.");
         return long.Parse(prefix + sequence.ToString("00000", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
@@ -125,6 +165,7 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // allowFinished يسمح بالتحميل للطباعة؛ التحميل للتعديل يرفض التكليف المنتهي.
     public async Task<T_Emergency_MaintenanceCost> LoadAsync(MaintenanceOrderKey key, bool allowFinished = false)
     {
+        EnsureBranchScope(key);
         await using var db = createContext();
         if (!allowFinished) await EnsureUnfinishedAsync(db, key);
         return await ByKey(db.T_Emergency_MaintenanceCosts.AsNoTracking(), key)
@@ -154,16 +195,17 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // إدراج تكليف جديد وكل ملحقاته وتنبيهاته وربط الطلب داخل معاملة واحدة.
     public async Task<MaintenanceOrderKey> InsertAsync(MaintenanceOrderDraft draft)
     {
-        Validate(draft);
+        Validate(draft, branchScope);
         await using var db = createContext();
         // Serializable يعزل القراءة والكتابة داخل المعاملة؛ لا يعتمد أي جزء نهائيًا قبل CommitAsync.
         // التخلص من المعاملة دون Commit عند الخطأ يلغي التغييرات غير المعتمدة.
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         // حساب الرقم داخل معاملة الإدراج، وليس الاكتفاء بالرقم المبدئي الظاهر في النافذة.
-        long number = await NextNumberAsync(db, draft.UserId, DateTime.Today.Year);
+        short? numberingBranch = branchScope ?? (App.Branch_ID > 0 ? draft.Building.Branch_ID : null);
+        long number = await NextNumberAsync(db, draft.UserId, numberingBranch, DateTime.Today.Year);
         var key = new MaintenanceOrderKey(draft.Building.Location, draft.Building.Location_ID, draft.Building.Branch_ID, number);
-        if (await ByKey(db.T_Emergency_MaintenanceCosts, key).AnyAsync())
-            throw new InvalidOperationException("خطأ تم إدراج تكليف صيانة بنفس الرقم");
+        if (await db.T_Emergency_MaintenanceCosts.AnyAsync(x => x.Branch_ID == key.BranchId && x.Emergency_MaintenanceCosts_No == number))
+            throw new InvalidOperationException("رقم التكليف مستخدم بالفعل في هذا الفرع؛ أعد المحاولة للحصول على التسلسل التالي.");
         var order = new T_Emergency_MaintenanceCost
         {
             Emergency_MaintenanceCosts_No = number, Location = key.Location, Location_ID = key.LocationId,
@@ -200,7 +242,8 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // تعديل تكليف غير منتهٍ داخل نطاقه الأصلي، واستبدال ملحقاته بقوائم المسودة الحالية.
     public async Task UpdateAsync(MaintenanceOrderKey key, MaintenanceOrderDraft draft)
     {
-        Validate(draft);
+        EnsureBranchScope(key);
+        Validate(draft, branchScope);
         if (draft.Building.Location != key.Location || draft.Building.Location_ID != key.LocationId || draft.Building.Branch_ID != key.BranchId)
             throw new InvalidOperationException("لا يمكن نقل تكليف موجود إلى موقع أو فرع آخر.");
         await using var db = createContext();
@@ -234,6 +277,7 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // حذف الرأس والبنود والمواد وروابط الفنيين والتنبيهات، وإعادة الطلبات المرتبطة لحالة ما قبل الربط.
     public async Task DeleteAsync(MaintenanceOrderKey key)
     {
+        EnsureBranchScope(key);
         await using var db = createContext();
         // Serializable يعزل القراءة والكتابة داخل المعاملة؛ لا يعتمد أي جزء نهائيًا قبل CommitAsync.
         // التخلص من المعاملة دون Commit عند الخطأ يلغي التغييرات غير المعتمدة.
@@ -260,6 +304,7 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // حفظ بيان جديد فورًا لتكليف موجود وإعادة معرّفه لتحتفظ به الواجهة في السطر.
     public async Task<long> AddRepairAsync(MaintenanceOrderKey key, RepairLine line)
     {
+        EnsureBranchScope(key);
         await using var db = createContext();
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         await EnsureUnfinishedAsync(db, key);
@@ -273,6 +318,7 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // تعديل سطر البيان بمعرّفه داخل التكليف المحدد بعد التحقق من عدم إنهائه.
     public async Task UpdateRepairAsync(MaintenanceOrderKey key, long id, RepairLine line)
     {
+        EnsureBranchScope(key);
         await using var db = createContext();
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         await EnsureUnfinishedAsync(db, key);
@@ -286,6 +332,7 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // حذف سطر بيان واحد فقط، مع التحقق من تبعيته للتكليف وحالة الإنجاز.
     public async Task DeleteRepairAsync(MaintenanceOrderKey key, long id)
     {
+        EnsureBranchScope(key);
         await using var db = createContext();
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         await EnsureUnfinishedAsync(db, key);
@@ -301,6 +348,7 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // حفظ مادة جديدة لتكليف موجود وإعادة المعرّف الذي ولّدته قاعدة البيانات.
     public async Task<long> AddPartAsync(MaintenanceOrderKey key, MaterialLine line)
     {
+        EnsureBranchScope(key);
         await using var db = createContext();
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         await EnsureUnfinishedAsync(db, key);
@@ -314,6 +362,7 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // التحقق من قيم المادة ثم نقل الحقول المعدلة إلى سجلها المتتبع في EF.
     public async Task UpdatePartAsync(MaintenanceOrderKey key, long id, MaterialLine line)
     {
+        EnsureBranchScope(key);
         await using var db = createContext();
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         await EnsureUnfinishedAsync(db, key);
@@ -327,6 +376,7 @@ public sealed class MaintenanceOrderEfStore(Func<Maintenance_DabaseContext> crea
     // حذف المادة المطلوبة داخل نطاق التكليف، لا أي سجل آخر يحمل معرّفًا مشابهًا.
     public async Task DeletePartAsync(MaintenanceOrderKey key, long id)
     {
+        EnsureBranchScope(key);
         await using var db = createContext();
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         await EnsureUnfinishedAsync(db, key);

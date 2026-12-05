@@ -3,34 +3,33 @@ using DevExpress.Xpf.Editors;
 using DevExpress.Xpf.Grid;
 using Maintenance_app.Accounts;
 using Maintenance_app.Dashboard;
+using Maintenance_app.dbContext;
 using Maintenance_app.orders_Windows;
 using System.Windows;
 using System.Windows.Controls;
-using AggregatedContext = Maintenance_app.dbContext_Aggregated.Maintenance_Aggregated_DabaseContext;
 
 namespace Maintenance_app.reports;
 
 public partial class MaintenanceReportsWindow
 {
     #region تهيئة عرض الفروع وتجميع الجدول
-    private readonly Func<AggregatedContext>? createBranchContext;
     private readonly CancellationTokenSource windowLifetime = new();
     private readonly Dictionary<short, string> branchNames = new();
     private Dictionary<string, MaintenanceReportRow> branchAssignmentsByKey = [];
     private CancellationTokenSource? branchScope;
-    private bool IsBranchReport => createBranchContext is not null;
+    private bool IsBranchReport { get; }
     private bool IsBranchFilterEnabled => BranchFilterEnabled.IsChecked == true;
     private short? SelectedBranchId => IsBranchFilterEnabled ? BranchFilter.EditValue as short? : null;
 
     // تشترك تقارير الفروع في شكل التكليف وتضيف مستوى تجميع وإجماليات لكل فرع.
-    internal MaintenanceReportsWindow(Func<AggregatedContext> branchContextFactory, bool branchAccess)
+    internal MaintenanceReportsWindow(Func<Maintenance_DabaseContext>? branchContextFactory, bool branchAccess)
     {
-        ArgumentNullException.ThrowIfNull(branchContextFactory);
-        // يُمنع فتح التقارير المجمّعة مباشرةً في نسخة الفروع، حتى عند وجود صلاحية قديمة.
-        if (!DeploymentEdition.IncludesBranchReports || !branchAccess)
-            throw new UnauthorizedAccessException("عرض تقارير الفروع يتطلب نسخة الإدارة وصلاحية تقارير الفروع.");
-        createContext = null;
-        createBranchContext = branchContextFactory;
+        // يُمنع فتح تقارير الفروع مباشرةً دون الصلاحية ومن خارج فرع الإدارة العامة.
+        if (!DeploymentEdition.IncludesBranchReports || !branchAccess
+            || (App.appuser ?? App.login_user)?.branch_report != true || App.Branch_ID != 21)
+            throw new UnauthorizedAccessException("عرض تقارير الفروع يتطلب صلاحيتها وتسجيل الدخول من الفرع رقم 21.");
+        createContext = branchContextFactory ?? CreateDefaultContext;
+        IsBranchReport = true;
         InitializeReportWindow();
         Title = ReportHeading.Text = "تقارير الفروع";
         ReportDescription.Text = "عرض تقارير الصيانة لجميع الفروع أو حسب الفرع";
@@ -106,7 +105,7 @@ public partial class MaintenanceReportsWindow
     private async Task LoadBranchesAsync()
     {
         var token = windowLifetime.Token;
-        await using var db = createBranchContext!();
+        await using var db = createContext!();
         var branches = await QueryBranchesAsync(db, token);
         if (token.IsCancellationRequested) return;
         BranchFilter.ItemsSource = branches;
@@ -170,7 +169,7 @@ public partial class MaintenanceReportsWindow
         ReportsStatus.Text = "جارٍ تحميل خيارات البحث…";
         try
         {
-            await using var db = createBranchContext!();
+            await using var db = createContext!();
             var choices = await QueryBranchFiltersAsync(db, branchId, token);
             if (token.IsCancellationRequested) return;
             BuildingFilter.ItemsSource = choices.Buildings;
@@ -201,7 +200,7 @@ public partial class MaintenanceReportsWindow
     }
     #endregion
 
-    #region تنفيذ البحث في قاعدة البيانات المجمّعة
+    #region تنفيذ البحث في قاعدة بيانات المنظومة
     // القيمة الخالية تعني عرض جميع الفروع، ويُعتمد الاستعلام فقط إذا بقي نطاقه محددًا.
     private async Task LoadBranchReportsAsync(short? branchId)
     {
@@ -214,7 +213,7 @@ public partial class MaintenanceReportsWindow
         ShowReportButton.IsEnabled = false;
         try
         {
-            await using var db = createBranchContext!();
+            await using var db = createContext!();
             var rows = await QueryBranchReportsAsync(db, branchId, from, to, token);
             if (token.IsCancellationRequested) return;
             branchNames.Clear();

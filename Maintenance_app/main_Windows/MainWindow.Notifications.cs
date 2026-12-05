@@ -4,7 +4,7 @@ using DevExpress.Mvvm.UI.Interactivity;
 using DevExpress.Xpf.Core;
 using Maintenance_app.dbContext;
 using Maintenance_app.Dashboard;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.Notifications;
 using Maintenance_app.orders_Windows;
 using Microsoft.EntityFrameworkCore;
@@ -105,6 +105,7 @@ public partial class MainWindow
         // نجمع طلبات التحديث المتزامنة بدل تشغيل استعلامات متداخلة أو فقد تغيير أثناء القراءة.
         if (notificationsBusy) { notificationsRefreshRequested = true; return; }
         T_SystemUser? user = App.appuser ?? App.login_user;
+        short branchId = App.Branch_ID;
         bool allowed = MaintenanceNoticeAccess.CanView(user);
         Notifications.Configure(user?.User_ID ?? 0, allowed);
         Notifications.CanManageRequests = allowed;
@@ -124,12 +125,13 @@ public partial class MainWindow
                 : new Maintenance_DabaseContext(new DbContextOptionsBuilder<Maintenance_DabaseContext>()
                     .UseSqlServer(App.ConnectionString, sql => sql.CommandTimeout(15)).Options);
             var store = new MaintenanceNotificationStore(CreateContext);
-            List<MaintenanceNotice> snapshot = await store.LoadAsync(user, notificationCancellation.Token);
-            // لا نعرض نتيجة لمستخدم انتهت جلسته أو تغيرت أثناء انتظار الشبكة.
+            List<MaintenanceNotice> snapshot = await store.LoadAsync(user, branchId, notificationCancellation.Token);
+            // لا نعرض لقطة تخص مستخدمًا أو فرعًا تغيّر أثناء انتظار الشبكة.
             T_SystemUser? current = App.appuser ?? App.login_user;
             if (notificationsClosed) return;
-            if (current?.User_ID != user!.User_ID || !MaintenanceNoticeAccess.CanView(current))
+            if (current?.User_ID != user!.User_ID || App.Branch_ID != branchId || !MaintenanceNoticeAccess.CanView(current))
             {
+                if (App.Branch_ID != branchId) notificationsRefreshRequested = true;
                 Notifications.Configure(current?.User_ID ?? 0, MaintenanceNoticeAccess.CanView(current));
                 return;
             }
@@ -249,7 +251,7 @@ public partial class MainWindow
         NoticePanel.Height = Math.Min(900, Math.Max(490, ActualHeight - 110));
     }
 
-    private void OpenNotificationOrder(object? sender, MaintenanceNotice row)
+    private async void OpenNotificationOrder(object? sender, MaintenanceNotice row)
     {
         if (!MaintenanceNoticeAccess.CanView(App.appuser ?? App.login_user)) return;
         if (!row.CanOpen) return;
@@ -261,6 +263,13 @@ public partial class MainWindow
             if (maintenanceOrderWindow is { IsVisible: true }) { maintenanceOrderWindow.Activate(); return; }
             try
             {
+                // قد تكون البطاقة قديمة بينما ألغى العميل الطلب أو أصدر مستخدم آخر تكليفًا له.
+                if (row.RequestId is not long requestId
+                    || !await new MaintenanceRequestInboxStore(CreateNotificationContext).CanAssignAsync(requestId, App.Branch_ID))
+                {
+                    await RefreshMaintenanceNotificationsAsync();
+                    return;
+                }
                 maintenanceOrderWindow = new maintenance_Order(notificationContextFactory) { Owner = this, RequestId = row.RequestId };
                 maintenanceOrderWindow.ShowDialog();
             }

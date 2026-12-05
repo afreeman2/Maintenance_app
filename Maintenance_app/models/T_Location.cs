@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Maintenance_app.Models;
+namespace Maintenance_app.models;
 
 public partial class T_Location
 {
@@ -18,4 +18,6 @@ public partial class T_Location
     public virtual T_Branch Branch { get; set; }
 
     public virtual ICollection<T_Emergency_MaintenanceCost> T_Emergency_MaintenanceCosts { get; set; } = new List<T_Emergency_MaintenanceCost>();
+
+    public virtual ICollection<T_Observer> T_Observers { get; set; } = new List<T_Observer>();
 }

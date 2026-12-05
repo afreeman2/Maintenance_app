@@ -8,7 +8,7 @@ using MahApps.Metro.Controls;
 using Maintenance_app.Dashboard;
 using Maintenance_app.dataSet;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.Reports;
 using Maintenance_app.Reports.charts_work;
 using Microsoft.EntityFrameworkCore;
@@ -352,6 +352,9 @@ public partial class MaintenanceStatisticsWindow : MetroWindow
             using XtraReport report =
                 XtraReport.FromFile(reportPath, true);
 
+            // يضبط عناوين الإدارة والوحدة والتوقيعات بحسب الفرع قبل تعبئة بيانات الإحصائية.
+            MaintenanceBranchReportHeader.Apply(report, App.Branch_ID);
+
             report.DataSource = null;
             report.DataMember = "";
 
@@ -601,6 +604,8 @@ public partial class MaintenanceStatisticsWindow : MetroWindow
             {
                 userLabel.ExpressionBindings.Clear();
                 userLabel.Text = App.login_user.User_Name;
+                // يثبت محاذاة اسم المستخدم إلى الطرف الأيمن في تقرير الإحصائية.
+                userLabel.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             }
 
             // ==========================================

@@ -15,14 +15,14 @@ namespace Maintenance_app.DatabContext
             if (string.IsNullOrWhiteSpace(connection.DataSource))
                 throw new InvalidOperationException("لم يُحدّد خادم قاعدة البيانات في ملف الاتصال.");
 
-            if (!connection.ShouldSerialize("Encrypt"))
+            // نفرض تشفير النقل حتى لو كان قالب الاتصال القديم يطلب تعطيله.
+            if (connection.Encrypt == SqlConnectionEncryptOption.Optional)
                 connection.Encrypt = SqlConnectionEncryptOption.Mandatory;
 
-            // The local SQL instance uses a self-signed certificate. Keep TLS enabled
-            // and scope this compatibility default to the current computer only.
-            // Preserve explicit certificate settings and Strict encryption.
-            if (IsLocalServer(connection.DataSource)
-                && !connection.ShouldSerialize("TrustServerCertificate")
+            // لا نتجاوز التحقق من شهادة خادم بعيد؛ نسمح بالشهادة المحلية الذاتية فقط عند الحاجة.
+            if (!IsLocalServer(connection.DataSource))
+                connection.TrustServerCertificate = false;
+            else if (!connection.ShouldSerialize("TrustServerCertificate")
                 && connection.Encrypt != SqlConnectionEncryptOption.Strict)
             {
                 connection.TrustServerCertificate = true;

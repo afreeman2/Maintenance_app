@@ -8,7 +8,8 @@ using MahApps.Metro.Controls;
 using Maintenance_app.Dashboard;
 using Maintenance_app.dataSet;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
+using Maintenance_app.Reports;
 using Maintenance_app.viewo_Model;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
@@ -336,12 +337,13 @@ public partial class maintenance_complete : MetroWindow
             {
                 DataRow row = dataSet.DataTable1.NewRow();
 
-                row["DataColumn29"] = order.Branch_ID == 21 ? "ادارة الشؤون الادارية والخدمات" : "قسم الشؤون الادارية والخدمات";
-                row["DataColumn27"] = order.Branch_ID == 21 ? "قسم الصيانة والخدمات / وحدة شؤون الخدمات" : "وحدة الخدمات والعلاقات";
-                row["DataColumn15"] = order.Branch_ID == 21 ? "رئيس وحدة شؤون الخدمات" : "رئيس وحدة الخدمات والعلاقات";
-                row["DataColumn16"] = order.Branch_ID == 21 ? "رئيس قسم الخدمات والصيانة" : "رئيس قسم الشؤون الإدارية والخدمات";
-                row["DataColumn26"] = order.Branch_ID == 21 ? "الادارة او القسم" : "القسم او الوحدة";
-                row["DataColumn25"] = order.Branch_ID == 21 ? "القسم او الوحدة" : "القسم او الوحدة";
+                var reportTitles = MaintenanceBranchReportHeader.ForBranch(order.Branch_ID);
+                row["DataColumn29"] = reportTitles.Unit;
+                row["DataColumn27"] = reportTitles.Department;
+                row["DataColumn15"] = reportTitles.DepartmentSignature;
+                row["DataColumn16"] = reportTitles.UnitSignature;
+                row["DataColumn26"] = MaintenanceBranchReportHeader.IsGeneralAdministration(order.Branch_ID) ? "الادارة او القسم" : "القسم او الوحدة";
+                row["DataColumn25"] = "القسم او الوحدة";
                 row["DataColumn24"] = observer;
                 row["DataColumn1"] = order.T_Service?.Serv_type ?? string.Empty;
                 row["DataColumn28"] = notes;

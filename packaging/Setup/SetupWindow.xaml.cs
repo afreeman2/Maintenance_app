@@ -53,11 +53,24 @@ public partial class SetupWindow : MetroWindow
             IntegratedSecurity = false,
             Encrypt = SqlConnectionEncryptOption.Mandatory,
             // يُقبل اعتماد شهادة الخادم ضمن إعداد الاتصال مع إبقاء التشفير مفروضًا.
-            TrustServerCertificate = true,
+            // الخادم البعيد يحتاج شهادة موثوقة؛ الاستثناء للشهادة الذاتية محصور بالمضيف المحلي.
+            TrustServerCertificate = IsLocalSqlServer(server),
             ConnectTimeout = 15,
             ApplicationName = Installation.ProductName
         };
         return settings.ConnectionString;
+    }
+
+    // يميز اسم الجهاز المحلي حتى لا نتجاوز فحص شهادة خادم الشبكة.
+    private static bool IsLocalSqlServer(string server)
+    {
+        string host = server.Trim();
+        if (host.StartsWith("tcp:", StringComparison.OrdinalIgnoreCase)) host = host[4..];
+        host = host.Split('\\', ',')[0].Trim();
+        return host.Equals(Environment.MachineName, StringComparison.OrdinalIgnoreCase)
+            || host.Equals("localhost", StringComparison.OrdinalIgnoreCase)
+            || host.Equals("(local)", StringComparison.OrdinalIgnoreCase)
+            || host == "." || host == "127.0.0.1" || host == "::1" || host == "[::1]";
     }
 
     private static void MarkError(Control field, TextBlock hint, bool error)

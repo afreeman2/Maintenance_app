@@ -4,7 +4,7 @@ using System;
 using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 
 namespace Maintenance_app.dbContext
 {

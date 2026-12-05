@@ -3,10 +3,12 @@
 using System;
 using System.Collections.Generic;
 
-namespace Maintenance_app.Models;
+namespace Maintenance_app.models;
 
 public partial class T_Maintenance_request_User
 {
+    #region بيانات الحساب والفرع والموقع
+
     public long User_ID { get; set; }
 
     public string User_Name { get; set; }
@@ -28,4 +30,13 @@ public partial class T_Maintenance_request_User
     public short? Sound_CHoise { get; set; }
 
     public short? Don_Request { get; set; }
+
+    // تحدد هذه القيم الفرع والموقع المرتبطين بحساب تطبيق طلب الصيانة.
+    public short Location_ID { get; set; }
+
+    public string Location { get; set; }
+
+    public short Branch_ID { get; set; }
+
+    #endregion
 }

@@ -1,5 +1,5 @@
 ﻿using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.Notifications;
 using Microsoft.EntityFrameworkCore;
 using Maintenance_app.Requests;

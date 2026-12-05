@@ -6,7 +6,7 @@ using MahApps.Metro.Controls;
 using Maintenance_app.converts;
 using Maintenance_app.Dashboard;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.viewo_Model;
 using Microsoft.EntityFrameworkCore;
 using System.Data;

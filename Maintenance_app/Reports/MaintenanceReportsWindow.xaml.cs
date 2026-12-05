@@ -8,7 +8,7 @@ using MahApps.Metro.Controls;
 using Maintenance_app.Accounts;
 using Maintenance_app.Dashboard;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.orders_Windows;
 using Maintenance_app.viewo_Model;
 using Microsoft.EntityFrameworkCore;
@@ -53,9 +53,13 @@ public partial class MaintenanceReportsWindow : MetroWindow
 
     public MaintenanceReportsWindow(Func<Maintenance_DabaseContext>? contextFactory)
     {
-        createContext = contextFactory ?? (() => new Maintenance_DabaseContext(new DbContextOptionsBuilder<Maintenance_DabaseContext>().UseSqlServer(App.ConnectionString).Options));
+        createContext = contextFactory ?? CreateDefaultContext;
         InitializeReportWindow();
     }
+
+    // ينشئ السياق الافتراضي نفسه الذي تستخدمه تقارير الصيانة عند غياب مصنع مخصص.
+    private static Maintenance_DabaseContext CreateDefaultContext() =>
+        new(new DbContextOptionsBuilder<Maintenance_DabaseContext>().UseSqlServer(App.ConnectionString).Options);
 
     // يثبت التكبير داخل مساحة العمل، ويحرر الاستعلامات والمعاينة عند إغلاق النافذة.
     private void InitializeReportWindow()

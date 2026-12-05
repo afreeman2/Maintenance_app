@@ -1,14 +1,14 @@
-{
+﻿{
    "CodeGenerationMode": 6,
-   "ContextClassName": "Maintenance_Aggregated_DabaseContext",
+   "ContextClassName": "Maintenance_DabaseContext",
    "ContextNamespace": null,
    "FilterSchemas": false,
    "IncludeConnectionString": false,
    "IrregularWords": null,
    "MinimumProductVersion": "2.6.1604",
    "ModelNamespace": null,
-   "OutputContextPath": "dbContext_Aggregated",
-   "OutputPath": "Models_Aggregated",
+   "OutputContextPath": "dbContext",
+   "OutputPath": "models",
    "PluralRules": null,
    "PreserveCasingWithRegex": true,
    "ProjectRootNamespace": "Maintenance_app",
@@ -18,6 +18,26 @@
    "SingularRules": null,
    "T4TemplatePath": null,
    "Tables": [
+      {
+         "Name": "[dbo].[Backup_OrphanParts_20261030]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[Backup_OrphanServices_20261030]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[SetupLegacyMigration]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[SetupLegacyMissingEmployees]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[SetupLegacyServiceTypes]",
+         "ObjectType": 0
+      },
       {
          "Name": "[dbo].[T_Branch]",
          "ObjectType": 0
@@ -51,7 +71,11 @@
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[T_MaintenanceCosts]",
+         "Name": "[dbo].[T_Maintenance_Request]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[T_Maintenance_request_Users]",
          "ObjectType": 0
       },
       {
@@ -63,11 +87,43 @@
          "ObjectType": 0
       },
       {
+         "Name": "[dbo].[T_Mangment_Request]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[T_ManNofiusers]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[T_ManNotifs]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[T_Notif_Action]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[T_Notif_Action_Users]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[T_Notifi]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[T_Observer]",
+         "ObjectType": 0
+      },
+      {
          "Name": "[dbo].[T_Section]",
          "ObjectType": 0
       },
       {
          "Name": "[dbo].[T_Service]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[T_SystemUser]",
          "ObjectType": 0
       },
       {
@@ -91,7 +147,7 @@
    "UncountableWords": null,
    "UseAsyncStoredProcedureCalls": true,
    "UseBoolPropertiesWithoutDefaultSql": false,
-   "UseDatabaseNames": false,
+   "UseDatabaseNames": true,
    "UseDatabaseNamesForRoutines": true,
    "UseDateOnlyTimeOnly": true,
    "UseDbContextSplitting": false,

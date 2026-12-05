@@ -1,0 +1,77 @@
+<mah:MetroWindow x:Class="Maintenance_app.Observers.ObserverMonitorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    xmlns:icons="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    Title="مراقب المنظومة" Width="1720" Height="900" MinWidth="1120" MinHeight="620"
+    ResizeMode="CanResizeWithGrip" WindowStartupLocation="CenterOwner" WindowState="Maximized"
+    ShowTitleBar="False" ShowMinButton="False" ShowMaxRestoreButton="False" ShowCloseButton="False"
+    WindowStyle="None" AllowsTransparency="True" Background="Transparent" BorderThickness="0"
+    FlowDirection="RightToLeft" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True"
+    SnapsToDevicePixels="True" dx:ThemeManager.ThemeName="Win11Light"
+    Loaded="Window_Loaded" PreviewKeyDown="Window_PreviewKeyDown">
+    <Border Margin="8" Background="#F2F5FA" BorderBrush="#D4DFEF" BorderThickness="1" CornerRadius="18">
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Border Background="#213F6A" CornerRadius="17,17,0,0" Padding="18,13">
+                <DockPanel>
+                    <dx:SimpleButton DockPanel.Dock="Left" Click="Close_Click" ToolTip="إغلاق شاشة المراقبة" Background="#38577F" BorderBrush="#61799D" Foreground="White" Padding="10,6">
+                        <icons:PackIconMaterial Kind="Close" Width="20" Height="20"/>
+                    </dx:SimpleButton>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <icons:PackIconMaterial Kind="ClipboardTextClockOutline" Foreground="#D3AA54" Width="28" Height="28" Margin="0,0,10,0"/>
+                        <StackPanel><TextBlock Text="مراقب المنظومة" Foreground="White" FontSize="20" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="ScopeText" Text="سجل الإضافة والتعديل والحذف في الفرع الحالي" Foreground="#D9E4F4" FontSize="12"/></StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="1" Margin="12" Background="White" BorderBrush="#D4DFEF" BorderThickness="1" CornerRadius="12" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <UniformGrid Columns="5" Rows="1">
+                        <StackPanel Margin="5"><StackPanel Orientation="Horizontal" Margin="2,0,0,5"><icons:PackIconMaterial Kind="AccountOutline" Width="16" Height="16" Foreground="#3561A5" Margin="0,0,5,0"/><TextBlock Text="المستخدم" Foreground="#27476F"/></StackPanel><ComboBox x:Name="UserChoice" Height="40" MinWidth="145" Padding="8,4" HorizontalContentAlignment="Center" DisplayMemberPath="Name" SelectedValuePath="Id"/></StackPanel>
+                        <StackPanel Margin="5"><StackPanel Orientation="Horizontal" Margin="2,0,0,5"><icons:PackIconMaterial Kind="CalendarStart" Width="16" Height="16" Foreground="#3561A5" Margin="0,0,5,0"/><TextBlock Text="من تاريخ" Foreground="#27476F"/></StackPanel><dxe:DateEdit x:Name="FromDate" Height="40" MinWidth="145" HorizontalContentAlignment="Center" NullText="بداية الفترة"/></StackPanel>
+                        <StackPanel Margin="5"><StackPanel Orientation="Horizontal" Margin="2,0,0,5"><icons:PackIconMaterial Kind="CalendarEnd" Width="16" Height="16" Foreground="#3561A5" Margin="0,0,5,0"/><TextBlock Text="إلى تاريخ" Foreground="#27476F"/></StackPanel><dxe:DateEdit x:Name="ToDate" Height="40" MinWidth="145" HorizontalContentAlignment="Center" NullText="نهاية الفترة"/></StackPanel>
+                        <StackPanel Margin="5"><StackPanel Orientation="Horizontal" Margin="2,0,0,5"><icons:PackIconMaterial Kind="Table" Width="16" Height="16" Foreground="#3561A5" Margin="0,0,5,0"/><TextBlock Text="نوع البيانات" Foreground="#27476F"/></StackPanel><ComboBox x:Name="DataChoice" Height="40" MinWidth="160" Padding="8,4" HorizontalContentAlignment="Center" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="DataChoice_SelectionChanged"/></StackPanel>
+                        <StackPanel Margin="5"><StackPanel Orientation="Horizontal" Margin="2,0,0,5"><icons:PackIconMaterial Kind="SwapHorizontal" Width="16" Height="16" Foreground="#3561A5" Margin="0,0,5,0"/><TextBlock Text="نوع العملية" Foreground="#27476F"/></StackPanel><ComboBox x:Name="ActionChoice" Height="40" MinWidth="145" Padding="8,4" HorizontalContentAlignment="Center" SelectedIndex="0">
+                            <ComboBoxItem Tag=""><StackPanel Orientation="Horizontal"><icons:PackIconMaterial Kind="FilterVariant" Width="16" Height="16" Margin="0,0,5,0"/><TextBlock Text="كل العمليات"/></StackPanel></ComboBoxItem>
+                            <ComboBoxItem Tag="1"><StackPanel Orientation="Horizontal"><icons:PackIconMaterial Kind="PlusCircleOutline" Width="16" Height="16" Foreground="#36704C" Margin="0,0,5,0"/><TextBlock Text="إدراج"/></StackPanel></ComboBoxItem>
+                            <ComboBoxItem Tag="2"><StackPanel Orientation="Horizontal"><icons:PackIconMaterial Kind="PencilOutline" Width="16" Height="16" Foreground="#3561A5" Margin="0,0,5,0"/><TextBlock Text="تعديل"/></StackPanel></ComboBoxItem>
+                            <ComboBoxItem Tag="3"><StackPanel Orientation="Horizontal"><icons:PackIconMaterial Kind="DeleteOutline" Width="16" Height="16" Foreground="#B54A4A" Margin="0,0,5,0"/><TextBlock Text="حذف"/></StackPanel></ComboBoxItem>
+                        </ComboBox></StackPanel>
+                    </UniformGrid>
+                    <DockPanel Grid.Row="1" Margin="2,10,2,0" LastChildFill="False">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0"><icons:PackIconMaterial Kind="FormTextbox" Width="16" Height="16" Foreground="#3561A5" Margin="0,0,5,0"/><TextBlock Text="حقل البيانات" Foreground="#27476F" VerticalAlignment="Center"/></StackPanel>
+                            <ComboBox x:Name="FieldChoice" Height="40" Width="240" MinWidth="220" Padding="8,4" HorizontalContentAlignment="Center" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                        </StackPanel>
+                        <dx:SimpleButton DockPanel.Dock="Left" Click="Reset_Click" Margin="6,0,0,0" Background="#FFFFFF" BorderBrush="#AFC2DE" Foreground="#2E548B" Padding="13,6"><StackPanel Orientation="Horizontal"><icons:PackIconMaterial Kind="FilterRemoveOutline" Width="18" Height="18" Margin="0,0,6,0"/><TextBlock Text="مسح المرشحات"/></StackPanel></dx:SimpleButton>
+                        <dx:SimpleButton DockPanel.Dock="Left" Click="Search_Click" MinWidth="150" Margin="6,0,6,0" Background="#345EA6" BorderBrush="#294B84" Foreground="White" Padding="18,6"><StackPanel Orientation="Horizontal"><icons:PackIconMaterial Kind="Magnify" Width="18" Height="18" Margin="0,0,6,0"/><TextBlock Text="بحث"/></StackPanel></dx:SimpleButton>
+                    </DockPanel>
+                </Grid>
+            </Border>
+            <Border Grid.Row="2" Margin="12,0,12,12" Background="White" BorderBrush="#D4DFEF" BorderThickness="1" CornerRadius="12" Padding="8">
+                <dxg:GridControl x:Name="AuditGrid" AutoGenerateColumns="None" FlowDirection="RightToLeft">
+                    <dxg:GridControl.Columns>
+                        <dxg:GridColumn FieldName="ActionDate" Header="التاريخ" Width="115" MinWidth="105" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                        <dxg:GridColumn FieldName="UserName" Header="اسم المستخدم" Width="155" MinWidth="140" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                        <dxg:GridColumn FieldName="ActionType" Header="نوع العملية" Width="105" MinWidth="95" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                        <dxg:GridColumn FieldName="DataName" Header="نوع البيانات" Width="175" MinWidth="155" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                        <dxg:GridColumn FieldName="FieldName" Header="حقل البيانات" Width="150" MinWidth="130" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                        <dxg:GridColumn FieldName="OldValue" Header="القيمة السابقة" Width="220" MinWidth="180" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                        <dxg:GridColumn FieldName="NewValue" Header="القيمة الجديدة" Width="220" MinWidth="180" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                        <dxg:GridColumn FieldName="Info" Header="تفاصيل العملية" Width="280" MinWidth="230" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                        <dxg:GridColumn FieldName="Location" Header="الموقع" Width="135" MinWidth="115" HorizontalHeaderContentAlignment="Center"><dxg:GridColumn.EditSettings><dxe:TextEditSettings HorizontalContentAlignment="Center"/></dxg:GridColumn.EditSettings></dxg:GridColumn>
+                    </dxg:GridControl.Columns>
+                    <dxg:GridControl.View><dxg:TableView AutoWidth="False" AllowEditing="False" ShowGroupPanel="False" ShowAutoFilterRow="False" NavigationStyle="Row" RowMinHeight="40"/></dxg:GridControl.View>
+                </dxg:GridControl>
+            </Border>
+            <Border Grid.Row="3" Background="#E8EEF7" CornerRadius="0,0,17,17" Padding="14,9">
+                <DockPanel><TextBlock x:Name="StatusText" Text="أدخل المرشحات ثم اضغط بحث." Foreground="#526985" VerticalAlignment="Center"/><TextBlock x:Name="CountText" DockPanel.Dock="Left" Text="0 سجل" Foreground="#213F6A" FontWeight="SemiBold"/></DockPanel>
+            </Border>
+        </Grid>
+    </Border>
+</mah:MetroWindow>

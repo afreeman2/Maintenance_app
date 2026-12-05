@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using MahApps.Metro.Controls;
 using Maintenance_app.Dashboard;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 
 namespace Maintenance_app.Accounts;
 

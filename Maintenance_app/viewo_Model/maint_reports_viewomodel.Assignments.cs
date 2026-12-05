@@ -1,6 +1,6 @@
 using DevExpress.Data.Linq;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Maintenance_app.viewo_Model;

@@ -925,7 +925,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value> التابع لوحدة الخدمات والعلاقات/ بقسم الشؤون الإدارية والخدمات</Value>
+                <Value>=IIF(First(Fields!elm15.Value, "DataSet1") = "رئيس قسم الصيانة والخدمات", "التابع لوحدة شؤون الخدمات / قسم الصيانة والخدمات", "التابع لوحدة الخدمات والعلاقات / قسم الشؤون الإدارية والخدمات")</Value>
                 <Style>
                   <FontFamily>SKR HEAD1</FontFamily>
                   <FontSize>14pt</FontSize>
@@ -1574,7 +1574,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>قسم الشؤون الإدارية والخدمات</Value>
+                  <Value>=IIF(First(Fields!elm15.Value, "DataSet1") = "رئيس قسم الصيانة والخدمات", "قسم الصيانة والخدمات / وحدة شؤون الخدمات", "وحدة الخدمات والعلاقات")</Value>
                   <Style>
                     <FontFamily>SKR HEAD1</FontFamily>
                     <FontSize>18pt</FontSize>
@@ -1610,7 +1610,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>وحدة الخدمات والعلاقات</Value>
+                  <Value>=IIF(First(Fields!elm15.Value, "DataSet1") = "رئيس قسم الصيانة والخدمات", "إدارة الشؤون الإدارية والخدمات", "قسم الشؤون الإدارية والخدمات")</Value>
                   <Style>
                     <FontFamily>SKR HEAD1</FontFamily>
                     <FontSize>18pt</FontSize>
@@ -1712,7 +1712,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>رئيس وحدة الخدمات والعلاقات</Value>
+                  <Value>=First(Fields!elm15.Value, "DataSet1")</Value>
                   <Style>
                     <FontFamily>SKR HEAD1</FontFamily>
                     <FontSize>14pt</FontSize>
@@ -1793,7 +1793,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>رئيس قسم الشؤون الإدارية والخدمات</Value>
+                  <Value>=First(Fields!elm16.Value, "DataSet1")</Value>
                   <Style>
                     <FontFamily>SKR HEAD1</FontFamily>
                     <FontSize>14pt</FontSize>

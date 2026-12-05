@@ -6,7 +6,7 @@ using Control = System.Windows.Controls.Control;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using Brushes = System.Windows.Media.Brushes;
 
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.DatabContext;
 using Maintenance_app.converts;
 using Maintenance_app.viewo_Model;
@@ -132,6 +132,7 @@ namespace Maintenance_app
             InputBindings.Add(new KeyBinding(AboutSystemCommand, Key.F1, ModifierKeys.None));
 
             InitializeAccountCommands();
+            InitializeObserverCommands();
             CommandBindings.Add(new CommandBinding(OpenMaintenanceOrderCommand, bt_inout_par_Click,
                 (_, args) => { args.CanExecute = inout_Menu.IsEnabled; args.Handled = true; }));
             WindowWorkArea.Attach(this);
@@ -207,8 +208,8 @@ namespace Maintenance_app
             AddWorkspaceAction(actions, "reference", "الإدارات والأقسام", "عرض الإدارات المرتبطة ببيانات الصيانة.", "Ctrl+4", "OfficeBuildingCogOutline", SupportManagementsMenu);
             AddWorkspaceAction(actions, "reference", "الأقسام والوحدات", "عرض الأقسام والوحدات التابعة للإدارات.", "Ctrl+5", "SourceBranch", SupportSectionsMenu);
             AddWorkspaceAction(actions, "reports", "تقارير الصيانة", "البحث في التكليفات وعرض تقارير الإنهاء.", "Ctrl+C", "ClipboardTextClock", report_mnue);
-            // تختفي التقارير المجمّعة من القائمة وبطاقات الرئيسية في نسخة الفروع.
-            if (DeploymentEdition.IncludesBranchReports)
+            // تظهر تقارير الفروع في القائمة والوصول السريع لمستخدم الفرع 21 المخوّل فقط.
+            if (CanViewBranchReports())
                 AddWorkspaceAction(actions, "reports", "تقارير الفروع", "عرض وطباعة تقارير الصيانة حسب الفرع.", BranchReportsMenu.InputGestureText, "OfficeBuildingOutline", BranchReportsMenu);
             else
                 BranchReportsMenu.Visibility = Visibility.Collapsed;
@@ -217,6 +218,7 @@ namespace Maintenance_app
 
             AddWorkspaceAction(actions, "reports", "إحصائية الصيانة", "عرض المؤشرات السنوية لحالات التكليفات.", "Ctrl+I", "ChartBoxOutline", statistics_mnue);
             AddWorkspaceAction(actions, "settings", "المستخدمون والصلاحيات", "يتطلب صلاحية إدارة المستخدمين.", "F10", "AccountCogOutline", opt);
+            AddWorkspaceAction(actions, "settings", "مراقب المنظومة", "مراجعة عمليات الإدراج والتعديل والحذف المسجلة على بيانات الفرع.", "Ctrl+Shift+O", "ClipboardTextClockOutline", ObserverMenu);
             AddWorkspaceAction(actions, "settings", "تغيير كلمة المرور", "تحديث كلمة المرور الخاصة بحسابك الحالي.", "F11", "LockReset", cha);
             AddWorkspaceAction(actions, "settings", "إغلاق المنظومة", "إنهاء جلسة العمل وإغلاق المنظومة بعد التأكيد.", "Alt+F4", "Logout", close);
             AddWorkspaceAction(actions, "help", "حول النظام", "التعريف بالمنظومة والإصدار وجهة التصميم. الاختصار: F1", "F1", "InformationOutline", AboutMenuItem);
@@ -798,17 +800,17 @@ namespace Maintenance_app
             BringReportWindowToFront(maintenanceReportsWindow);
         }
 
-        // يُفحص نوع النسخة وصلاحية المستخدم قبل فتح نافذة التقارير المجمّعة.
+        // يُعاد فحص الفرع والصلاحية قبل فتح نافذة التقارير المجمّعة.
         private void BranchReportsMenu_Click(object sender, RoutedEventArgs e)
         {
-            if (!DeploymentEdition.IncludesBranchReports || !BranchReportsMenu.IsEnabled) return;
+            if (!CanViewBranchReports() || !BranchReportsMenu.IsEnabled) return;
             if (branchReportsWindow is { IsLoaded: true })
             {
                 BringReportWindowToFront(branchReportsWindow);
                 return;
             }
 
-            branchReportsWindow = new MaintenanceReportsWindow(dbContext_Aggregated.DbContextHelper.CreateContext, true) { Owner = this };
+            branchReportsWindow = new MaintenanceReportsWindow(notificationContextFactory, true) { Owner = this };
             branchReportsWindow.Closed += (_, _) => branchReportsWindow = null;
             branchReportsWindow.Show();
             BringReportWindowToFront(branchReportsWindow);

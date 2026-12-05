@@ -1,4 +1,4 @@
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.Reports;
 using Microsoft.Reporting.WinForms;
 using System.Data;
@@ -23,6 +23,7 @@ public static class MaintenanceOrderReport
         var parts = Table();
         var technicians = order.T_Emp_Maints.OrderBy(x => x.id).Select(x => x.T_Employe.Emp_Name).ToList();
         var state = new MaintenanceOrderState();
+        var reportTitles = MaintenanceBranchReportHeader.ForBranch(order.Branch_ID);
         var culture = CultureInfo.GetCultureInfo("ar-LY");
         foreach (var line in order.T_Emergency_MaintenanceCosts_Services.OrderBy(x => x.ID))
         {
@@ -32,6 +33,8 @@ public static class MaintenanceOrderReport
             row["elm10"] = order.Emergency_MaintenanceCosts_No.ToString(CultureInfo.InvariantCulture);
             row["elm12"] = order.Type is >= 0 and < 3 ? state.DocumentTypes[order.Type.Value] : string.Empty;
             row["elm14"] = order.Branch?.Branch ?? App.Branch_Name ?? string.Empty;
+            row["elm15"] = reportTitles.DepartmentSignature;
+            row["elm16"] = reportTitles.UnitSignature;
             row["elm7"] = order.Location;
             row["elm8"] = order.T_Build.Build;
             row["elm9"] = string.Join(" , ", technicians);

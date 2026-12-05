@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Maintenance_app.Models;
+namespace Maintenance_app.models;
 
 public partial class T_SystemUser
 {
@@ -44,6 +44,8 @@ public partial class T_SystemUser
     public bool? pass_st { get; set; }
 
     public bool formaintrepo { get; set; }
+
+    public short Branch_ID { get; set; }
 
     public virtual ICollection<T_Observer> T_Observers { get; set; } = new List<T_Observer>();
 }

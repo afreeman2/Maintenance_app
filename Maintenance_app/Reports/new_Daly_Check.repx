@@ -1,362 +1,362 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<XtraReportsLayoutSerializer SerializerVersion="26.1.5.0" Ref="0" ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Name="XtraReport1" Dpi="254" DisplayName="new_Daly_Check" SnapGridSize="25" ReportUnit="TenthsOfAMillimeter" Margins="0, 0, 0, 0" PaperKind="Custom" PageWidthF="2100" PageHeightF="2970" Version="26.1" DataMember="DataTable1" Font="Arial, 10pt">
+<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="26.1.5.0" Ref="0" ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v26.1, Version=26.1.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Name="XtraReport1" Dpi="254" DisplayName="new_Daly_Check" SnapGridSize="25" ReportUnit="TenthsOfAMillimeter" Margins="0, 0, 0, 0" PaperKind="Custom" PageWidthF="2100" PageHeightF="2970" Version="26.1" DataMember="DataTable1" Font="Arial, 10pt" ForeColor="255,37,58,98">
   <Bands>
     <Item1 Ref="1" ControlType="TopMarginBand" Name="topMarginBand1" Dpi="254" HeightF="0" />
     <Item2 Ref="2" ControlType="BottomMarginBand" Name="bottomMarginBand1" Dpi="254" HeightF="0" />
     <Item3 Ref="3" ControlType="DetailBand" Name="detailBand1" Dpi="254" HeightF="2322.32227">
       <MultiColumn Ref="4" ColumnSpacing="13" />
       <Controls>
-        <Item1 Ref="5" ControlType="XRLabel" Name="Textbox3" Dpi="254" KeepTogether="true" Multiline="true" Text="نموذج الفحص الدوري للمباني والمرافق " TextAlignment="TopCenter" SizeF="1224.57,112.01" LocationFloat="401.203857,24.99998" Font="SKR HEAD1, 18pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid">
+        <Item1 Ref="5" ControlType="XRLabel" Name="Textbox3" Dpi="254" KeepTogether="true" Multiline="true" Text="نموذج الفحص الدوري للمباني والمرافق" TextAlignment="MiddleCenter" SizeF="1955.05,112.01" LocationFloat="66.14002,24.99998" Font="Arial, 18pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,183,146,68" Borders="All" BorderWidth="1.5" BorderDashStyle="Solid" ForeColor="White" BackColor="255,37,58,98">
           <StylePriority Ref="6" UseFont="false" />
         </Item1>
-        <Item2 Ref="7" ControlType="XRShape" Name="Line1" Dpi="254" Angle="90" SizeF="1921.32,5" LocationFloat="83.82,167.06" ForeColor="Black" Borders="All" BorderDashStyle="Solid">
+        <Item2 Ref="7" ControlType="XRShape" Name="Line1" Dpi="254" Angle="90" SizeF="1921.32,5" LocationFloat="83.82,167.06" ForeColor="255,183,146,68" Borders="All" BorderDashStyle="Solid" BorderColor="255,183,146,68" BorderWidth="0.75">
           <Shape Ref="8" ShapeName="Line" />
         </Item2>
-        <Item3 Ref="9" ControlType="XRLabel" Name="elm12" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" TextAlignment="TopLeft" SizeF="470.455078,80.11" LocationFloat="1395.04,225.280014" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="Bottom" BorderWidth="1" BorderDashStyle="Dot">
+        <Item3 Ref="9" ControlType="XRLabel" Name="elm12" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" TextAlignment="MiddleCenter" SizeF="470.455078,80.11" LocationFloat="1395.04,225.280014" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Dot" ForeColor="255,37,58,98" BackColor="255,242,245,250">
           <ExpressionBindings>
             <Item1 Ref="10" EventName="BeforePrint" PropertyName="Text" Expression="[DataColumn7]" />
           </ExpressionBindings>
           <StylePriority Ref="11" UseTextAlignment="false" />
         </Item3>
-        <Item4 Ref="12" ControlType="XRLabel" Name="elm121" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" TextAlignment="TopLeft" SizeF="538.921936,80.11" LocationFloat="708.1,225.280014" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="Bottom" BorderWidth="1" BorderDashStyle="Dot">
+        <Item4 Ref="12" ControlType="XRLabel" Name="elm121" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" TextAlignment="MiddleCenter" SizeF="538.921936,80.11" LocationFloat="708.1,225.280014" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Dot" ForeColor="255,37,58,98" BackColor="255,242,245,250">
           <ExpressionBindings>
             <Item1 Ref="13" EventName="BeforePrint" PropertyName="Text" Expression="[DataColumn8]" />
           </ExpressionBindings>
           <StylePriority Ref="14" UseTextAlignment="false" />
         </Item4>
-        <Item5 Ref="15" ControlType="XRLabel" Name="Textbox17" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" Text="الــتاريــخ:" TextAlignment="TopLeft" SizeF="203.32,86.46" LocationFloat="504.78,231.63" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid" />
-        <Item6 Ref="16" ControlType="XRLabel" Name="Textbox18" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" Text="الجهة:" TextAlignment="TopLeft" SizeF="148.6128,86.45999" LocationFloat="1835.509,231.629974" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid" />
-        <Item7 Ref="17" ControlType="XRLabel" Name="Textbox19" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" Text="المبني:" TextAlignment="TopLeft" SizeF="155.328,86.45999" LocationFloat="1214.132,231.629974" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid" />
-        <Item8 Ref="18" ControlType="XRLabel" Name="ExecutionTime" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" TextAlignment="TopLeft" SizeF="270.78,86.46" LocationFloat="65.73,237.98" Font="Segoe UI, 12pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid">
+        <Item5 Ref="15" ControlType="XRLabel" Name="Textbox17" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" Text="التاريخ:" TextAlignment="MiddleCenter" SizeF="203.32,86.46" LocationFloat="504.78,231.63" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98" />
+        <Item6 Ref="16" ControlType="XRLabel" Name="Textbox18" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" Text="الجهة:" TextAlignment="MiddleCenter" SizeF="148.6128,86.45999" LocationFloat="1835.509,231.629974" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98" />
+        <Item7 Ref="17" ControlType="XRLabel" Name="Textbox19" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" Text="المبنى:" TextAlignment="MiddleCenter" SizeF="155.328,86.45999" LocationFloat="1214.132,231.629974" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98" />
+        <Item8 Ref="18" ControlType="XRLabel" Name="ExecutionTime" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" TextAlignment="MiddleCenter" SizeF="270.78,86.46" LocationFloat="65.73,237.98" Font="Arial, 12pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
           <ExpressionBindings>
             <Item1 Ref="19" EventName="BeforePrint" PropertyName="Text" Expression="[DataColumn20]" />
           </ExpressionBindings>
         </Item8>
-        <Item9 Ref="20" ControlType="XRLabel" Name="elm11" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" TextAlignment="TopCenter" SizeF="197.56,86.46" LocationFloat="336.51004,237.980042" Font="Segoe UI, 12pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid">
+        <Item9 Ref="20" ControlType="XRLabel" Name="elm11" Dpi="254" RightToLeft="Yes" KeepTogether="true" Multiline="true" TextAlignment="MiddleCenter" SizeF="197.56,86.46" LocationFloat="336.51004,237.980042" Font="Arial, 12pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
           <ExpressionBindings>
             <Item1 Ref="21" EventName="BeforePrint" PropertyName="Text" Expression="[DataColumn6]" />
           </ExpressionBindings>
           <StylePriority Ref="22" UseTextAlignment="false" />
         </Item9>
-        <Item10 Ref="23" ControlType="XRShape" Name="Line5" Dpi="254" Angle="90" SizeF="1567.26,5" LocationFloat="255.763885,358.687256" ForeColor="Black" Borders="All" BorderDashStyle="Solid">
+        <Item10 Ref="23" ControlType="XRShape" Name="Line5" Dpi="254" Angle="90" SizeF="1567.26,5" LocationFloat="255.763885,358.687256" ForeColor="255,183,146,68" Borders="All" BorderDashStyle="Solid" BorderColor="255,183,146,68" BorderWidth="0.75">
           <Shape Ref="24" ShapeName="Line" />
         </Item10>
         <Item11 Ref="25" ControlType="XRTable" Name="Tablix8" Dpi="254" TextAlignment="TopLeft" SizeF="1955.05,1703.44" LocationFloat="66.14002,414.840057" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
           <Rows>
             <Item1 Ref="26" ControlType="XRTableRow" Name="xrTableRow1" Dpi="254" Weight="9377.8422256097565">
               <Cells>
-                <Item1 Ref="27" ControlType="XRTableCell" Name="Textbox23" Dpi="254" Weight="8635023" KeepTogether="true" Text="الملاحظــــــــــــــات" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" BackColor="WhiteSmoke" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="27" ControlType="XRTableCell" Name="Textbox23" Dpi="254" Weight="8635023" KeepTogether="true" Text="الملاحظات" TextAlignment="MiddleCenter" Font="Arial, 11pt, style=Bold" BackColor="255,37,58,98" Padding="7,7,7,7,254" BorderColor="White" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="White">
                   <StylePriority Ref="28" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item1>
-                <Item2 Ref="29" ControlType="XRTableCell" Name="Textbox49" Dpi="254" Weight="1137705" KeepTogether="true" Text="غيرجيد" TextAlignment="MiddleCenter" Font="SKR HEAD1, 11pt" BackColor="WhiteSmoke" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="29" ControlType="XRTableCell" Name="Textbox49" Dpi="254" Weight="1137705" KeepTogether="true" Text="غير جيد" TextAlignment="MiddleCenter" Font="Arial, 11pt, style=Bold" BackColor="255,37,58,98" Padding="7,7,7,7,254" BorderColor="White" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="White">
                   <StylePriority Ref="30" UseFont="false" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item2>
-                <Item3 Ref="31" ControlType="XRTableCell" Name="Textbox114" Dpi="254" Weight="1179156.5" KeepTogether="true" Text="جيد" TextAlignment="MiddleCenter" Font="SKR HEAD1, 11pt" BackColor="WhiteSmoke" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="31" ControlType="XRTableCell" Name="Textbox114" Dpi="254" Weight="1179156.5" KeepTogether="true" Text="جيد" TextAlignment="MiddleCenter" Font="Arial, 11pt, style=Bold" BackColor="255,37,58,98" Padding="7,7,7,7,254" BorderColor="White" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="White">
                   <StylePriority Ref="32" UseFont="false" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item3>
-                <Item4 Ref="33" ControlType="XRTableCell" Name="Textbox50" Dpi="254" Weight="5063885" KeepTogether="true" Text="الـــبنــــد" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" BackColor="WhiteSmoke" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="33" ControlType="XRTableCell" Name="Textbox50" Dpi="254" Weight="5063885" KeepTogether="true" Text="البند" TextAlignment="MiddleCenter" Font="Arial, 11pt, style=Bold" BackColor="255,37,58,98" Padding="7,7,7,7,254" BorderColor="White" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="White">
                   <StylePriority Ref="34" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item1>
             <Item2 Ref="35" ControlType="XRTableRow" Name="xrTableRow2" Dpi="254" Weight="8592.6089939024387">
               <Cells>
-                <Item1 Ref="36" ControlType="XRTableCell" Name="Textbox7" Dpi="254" Weight="8635023" KeepTogether="true" TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="36" ControlType="XRTableCell" Name="Textbox7" Dpi="254" Weight="8635023" KeepTogether="true" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="37" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="38" ControlType="XRTableCell" Name="Textbox413" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="38" ControlType="XRTableCell" Name="Textbox413" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="39" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="40" ControlType="XRTableCell" Name="Textbox414" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="40" ControlType="XRTableCell" Name="Textbox414" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="41" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="42" ControlType="XRTableCell" Name="Textbox8" Dpi="254" Weight="5063885" KeepTogether="true" Text="خلو الجدران من التشققات والشروخ" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="42" ControlType="XRTableCell" Name="Textbox8" Dpi="254" Weight="5063885" KeepTogether="true" Text="خلو الجدران من التشققات والشروخ" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="43" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item2>
             <Item3 Ref="44" ControlType="XRTableRow" Name="xrTableRow3" Dpi="254" Weight="7746.4352134146338">
               <Cells>
-                <Item1 Ref="45" ControlType="XRTableCell" Name="Textbox38" Dpi="254" Weight="8635023" KeepTogether="true" TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="45" ControlType="XRTableCell" Name="Textbox38" Dpi="254" Weight="8635023" KeepTogether="true" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="46" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="47" ControlType="XRTableCell" Name="Textbox417" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="47" ControlType="XRTableCell" Name="Textbox417" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="48" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="49" ControlType="XRTableCell" Name="Textbox418" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="49" ControlType="XRTableCell" Name="Textbox418" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="50" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="51" ControlType="XRTableCell" Name="Textbox39" Dpi="254" Weight="5063885" KeepTogether="true" Text="سلامة الأعمدة والأسقف" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="51" ControlType="XRTableCell" Name="Textbox39" Dpi="254" Weight="5063885" KeepTogether="true" Text="سلامة الأعمدة والأسقف" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="52" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item3>
             <Item4 Ref="53" ControlType="XRTableRow" Name="xrTableRow4" Dpi="254" Weight="8804.4016768292677">
               <Cells>
-                <Item1 Ref="54" ControlType="XRTableCell" Name="Textbox45" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="54" ControlType="XRTableCell" Name="Textbox45" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="55" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="56" ControlType="XRTableCell" Name="Textbox421" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="56" ControlType="XRTableCell" Name="Textbox421" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="57" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="58" ControlType="XRTableCell" Name="Textbox422" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="58" ControlType="XRTableCell" Name="Textbox422" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="59" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="60" ControlType="XRTableCell" Name="Textbox46" Dpi="254" Weight="5063885" KeepTogether="true" Text="سلامة الأرضيات وعدم وجود هبوط" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="60" ControlType="XRTableCell" Name="Textbox46" Dpi="254" Weight="5063885" KeepTogether="true" Text="سلامة الأرضيات وعدم وجود هبوط" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="61" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item4>
             <Item5 Ref="62" ControlType="XRTableRow" Name="xrTableRow5" Dpi="254" Weight="8804.4016768292677">
               <Cells>
-                <Item1 Ref="63" ControlType="XRTableCell" Name="Textbox121" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="63" ControlType="XRTableCell" Name="Textbox121" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="64" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="65" ControlType="XRTableCell" Name="Textbox425" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="65" ControlType="XRTableCell" Name="Textbox425" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="66" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="67" ControlType="XRTableCell" Name="Textbox426" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="67" ControlType="XRTableCell" Name="Textbox426" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="68" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="69" ControlType="XRTableCell" Name="Textbox122" Dpi="254" Weight="5063885" KeepTogether="true" Text="سلامة التوصيلات الكهربائية" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="69" ControlType="XRTableCell" Name="Textbox122" Dpi="254" Weight="5063885" KeepTogether="true" Text="سلامة التوصيلات الكهربائية" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="70" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item5>
             <Item6 Ref="71" ControlType="XRTableRow" Name="xrTableRow6" Dpi="254" Weight="8380.815548780487">
               <Cells>
-                <Item1 Ref="72" ControlType="XRTableCell" Name="Textbox124" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="72" ControlType="XRTableCell" Name="Textbox124" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="73" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="74" ControlType="XRTableCell" Name="Textbox429" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="74" ControlType="XRTableCell" Name="Textbox429" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="75" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="76" ControlType="XRTableCell" Name="Textbox430" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="76" ControlType="XRTableCell" Name="Textbox430" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="77" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="78" ControlType="XRTableCell" Name="Textbox125" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل القواطع والفواصل الكهربائية" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="78" ControlType="XRTableCell" Name="Textbox125" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل القواطع والفواصل الكهربائية" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="79" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item6>
             <Item7 Ref="80" ControlType="XRTableRow" Name="xrTableRow7" Dpi="254" Weight="9226.9893292682918">
               <Cells>
-                <Item1 Ref="81" ControlType="XRTableCell" Name="Textbox127" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="81" ControlType="XRTableCell" Name="Textbox127" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="82" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="83" ControlType="XRTableCell" Name="Textbox433" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="83" ControlType="XRTableCell" Name="Textbox433" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="84" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="85" ControlType="XRTableCell" Name="Textbox434" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="85" ControlType="XRTableCell" Name="Textbox434" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="86" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="87" ControlType="XRTableCell" Name="Textbox128" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل الإضاءة الداخلية والخارجية" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="87" ControlType="XRTableCell" Name="Textbox128" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل الإضاءة الداخلية والخارجية" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="88" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item7>
             <Item8 Ref="89" ControlType="XRTableRow" Name="xrTableRow8" Dpi="254" Weight="9438.7827743902435">
               <Cells>
-                <Item1 Ref="90" ControlType="XRTableCell" Name="Textbox27" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="90" ControlType="XRTableCell" Name="Textbox27" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="91" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="92" ControlType="XRTableCell" Name="Textbox437" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="92" ControlType="XRTableCell" Name="Textbox437" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="93" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="94" ControlType="XRTableCell" Name="Textbox438" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="94" ControlType="XRTableCell" Name="Textbox438" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="95" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="96" ControlType="XRTableCell" Name="Textbox28" Dpi="254" Weight="5063885" KeepTogether="true" Text="عدم وجود تسريبات" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="96" ControlType="XRTableCell" Name="Textbox28" Dpi="254" Weight="5063885" KeepTogether="true" Text="عدم وجود تسريبات" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="97" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item8>
             <Item9 Ref="98" ControlType="XRTableRow" Name="xrTableRow9" Dpi="254" Weight="9015.195884146342">
               <Cells>
-                <Item1 Ref="99" ControlType="XRTableCell" Name="Textbox130" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="99" ControlType="XRTableCell" Name="Textbox130" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="100" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="101" ControlType="XRTableCell" Name="Textbox441" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="101" ControlType="XRTableCell" Name="Textbox441" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="102" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="103" ControlType="XRTableCell" Name="Textbox442" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="103" ControlType="XRTableCell" Name="Textbox442" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="104" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="105" ControlType="XRTableCell" Name="Textbox131" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل مضخات المياه" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="105" ControlType="XRTableCell" Name="Textbox131" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل مضخات المياه" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="106" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item9>
             <Item10 Ref="107" ControlType="XRTableRow" Name="xrTableRow10" Dpi="254" Weight="9649.5762195121952">
               <Cells>
-                <Item1 Ref="108" ControlType="XRTableCell" Name="Textbox133" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="108" ControlType="XRTableCell" Name="Textbox133" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="109" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="110" ControlType="XRTableCell" Name="Textbox445" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="110" ControlType="XRTableCell" Name="Textbox445" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="111" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="112" ControlType="XRTableCell" Name="Textbox446" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="112" ControlType="XRTableCell" Name="Textbox446" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="113" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="114" ControlType="XRTableCell" Name="Textbox134" Dpi="254" Weight="5063885" KeepTogether="true" Text="نظافة وتعقيم خزانات المياه" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="114" ControlType="XRTableCell" Name="Textbox134" Dpi="254" Weight="5063885" KeepTogether="true" Text="نظافة وتعقيم خزانات المياه" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="115" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item10>
             <Item11 Ref="116" ControlType="XRTableRow" Name="xrTableRow11" Dpi="254" Weight="9226.9893292682918">
               <Cells>
-                <Item1 Ref="117" ControlType="XRTableCell" Name="Textbox356" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="117" ControlType="XRTableCell" Name="Textbox356" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="118" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="119" ControlType="XRTableCell" Name="Textbox449" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="119" ControlType="XRTableCell" Name="Textbox449" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="120" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="121" ControlType="XRTableCell" Name="Textbox450" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="121" ControlType="XRTableCell" Name="Textbox450" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="122" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="123" ControlType="XRTableCell" Name="Textbox357" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل دورات المياه" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="123" ControlType="XRTableCell" Name="Textbox357" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل دورات المياه" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="124" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item11>
             <Item12 Ref="125" ControlType="XRTableRow" Name="xrTableRow12" Dpi="254" Weight="8380.815548780487">
               <Cells>
-                <Item1 Ref="126" ControlType="XRTableCell" Name="Textbox360" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="126" ControlType="XRTableCell" Name="Textbox360" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="127" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="128" ControlType="XRTableCell" Name="Textbox453" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="128" ControlType="XRTableCell" Name="Textbox453" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="129" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="130" ControlType="XRTableCell" Name="Textbox454" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="130" ControlType="XRTableCell" Name="Textbox454" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="131" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="132" ControlType="XRTableCell" Name="Textbox361" Dpi="254" Weight="5063885" KeepTogether="true" Text="النظافة العامة" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="132" ControlType="XRTableCell" Name="Textbox361" Dpi="254" Weight="5063885" KeepTogether="true" Text="النظافة العامة" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="133" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item12>
             <Item13 Ref="134" ControlType="XRTableRow" Name="xrTableRow13" Dpi="254" Weight="10073.163109756097">
               <Cells>
-                <Item1 Ref="135" ControlType="XRTableCell" Name="Textbox382" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="135" ControlType="XRTableCell" Name="Textbox382" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="136" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="137" ControlType="XRTableCell" Name="Textbox457" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="137" ControlType="XRTableCell" Name="Textbox457" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="138" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="139" ControlType="XRTableCell" Name="Textbox458" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="139" ControlType="XRTableCell" Name="Textbox458" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="140" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="141" ControlType="XRTableCell" Name="Textbox383" Dpi="254" Weight="5063885" KeepTogether="true" Text="الابواب" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="141" ControlType="XRTableCell" Name="Textbox383" Dpi="254" Weight="5063885" KeepTogether="true" Text="الابواب" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="142" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item13>
             <Item14 Ref="143" ControlType="XRTableRow" Name="xrTableRow14" Dpi="254" Weight="8380.815548780487">
               <Cells>
-                <Item1 Ref="144" ControlType="XRTableCell" Name="Textbox402" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="144" ControlType="XRTableCell" Name="Textbox402" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="145" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="146" ControlType="XRTableCell" Name="Textbox461" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="146" ControlType="XRTableCell" Name="Textbox461" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="147" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="148" ControlType="XRTableCell" Name="Textbox462" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="148" ControlType="XRTableCell" Name="Textbox462" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="149" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="150" ControlType="XRTableCell" Name="Textbox403" Dpi="254" Weight="5063885" KeepTogether="true" Text="النوافذ" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="150" ControlType="XRTableCell" Name="Textbox403" Dpi="254" Weight="5063885" KeepTogether="true" Text="النوافذ" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="151" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item14>
             <Item15 Ref="152" ControlType="XRTableRow" Name="xrTableRow15" Dpi="254" Weight="9438.7827743902435">
               <Cells>
-                <Item1 Ref="153" ControlType="XRTableCell" Name="Textbox408" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="153" ControlType="XRTableCell" Name="Textbox408" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="154" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="155" ControlType="XRTableCell" Name="Textbox465" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="155" ControlType="XRTableCell" Name="Textbox465" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="156" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="157" ControlType="XRTableCell" Name="Textbox466" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="157" ControlType="XRTableCell" Name="Textbox466" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="158" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="159" ControlType="XRTableCell" Name="Textbox409" Dpi="254" Weight="5063885" KeepTogether="true" Text="المـــــــــــصــــــــــــاعــــــــــــد" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="159" ControlType="XRTableCell" Name="Textbox409" Dpi="254" Weight="5063885" KeepTogether="true" Text="المصاعد" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="160" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item15>
             <Item16 Ref="161" ControlType="XRTableRow" Name="xrTableRow16" Dpi="254" Weight="8592.6089939024387">
               <Cells>
-                <Item1 Ref="162" ControlType="XRTableCell" Name="Textbox490" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="162" ControlType="XRTableCell" Name="Textbox490" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="163" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="164" ControlType="XRTableCell" Name="Textbox469" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="164" ControlType="XRTableCell" Name="Textbox469" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="165" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="166" ControlType="XRTableCell" Name="Textbox470" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="166" ControlType="XRTableCell" Name="Textbox470" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="167" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="168" ControlType="XRTableCell" Name="Textbox513" Dpi="254" Weight="5063885" KeepTogether="true" Text="الــــــــمـــــــــولـــــــــــد" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="168" ControlType="XRTableCell" Name="Textbox513" Dpi="254" Weight="5063885" KeepTogether="true" Text="المولد" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="169" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item16>
             <Item17 Ref="170" ControlType="XRTableRow" Name="xrTableRow17" Dpi="254" Weight="8804.4016768292677">
               <Cells>
-                <Item1 Ref="171" ControlType="XRTableCell" Name="Textbox494" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="171" ControlType="XRTableCell" Name="Textbox494" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="172" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="173" ControlType="XRTableCell" Name="Textbox473" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="173" ControlType="XRTableCell" Name="Textbox473" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="174" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="175" ControlType="XRTableCell" Name="Textbox474" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="175" ControlType="XRTableCell" Name="Textbox474" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="176" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="177" ControlType="XRTableCell" Name="Textbox517" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل وحــــــــدات الـــــتــكــــيــــــــف" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="177" ControlType="XRTableCell" Name="Textbox517" Dpi="254" Weight="5063885" KeepTogether="true" Text="عمل وحدات التكيف" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="178" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item17>
             <Item18 Ref="179" ControlType="XRTableRow" Name="xrTableRow18" Dpi="254" Weight="9226.9893292682918">
               <Cells>
-                <Item1 Ref="180" ControlType="XRTableCell" Name="Textbox498" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="180" ControlType="XRTableCell" Name="Textbox498" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="181" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="182" ControlType="XRTableCell" Name="Textbox477" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="182" ControlType="XRTableCell" Name="Textbox477" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="183" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="184" ControlType="XRTableCell" Name="Textbox478" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="184" ControlType="XRTableCell" Name="Textbox478" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White" Font="Arial, 11pt">
                   <StylePriority Ref="185" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="186" ControlType="XRTableCell" Name="Textbox521" Dpi="254" Weight="5063885" KeepTogether="true" Text="نـــظــافـــة فــلاتــر وحــدات الــتــكـيـــف" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="186" ControlType="XRTableCell" Name="Textbox521" Dpi="254" Weight="5063885" KeepTogether="true" Text="نظافة فلاتر وحدات التكيف" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="White">
                   <StylePriority Ref="187" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item18>
             <Item19 Ref="188" ControlType="XRTableRow" Name="xrTableRow19" Dpi="254" Weight="9015.195884146342">
               <Cells>
-                <Item1 Ref="189" ControlType="XRTableCell" Name="Textbox502" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="TopCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item1 Ref="189" ControlType="XRTableCell" Name="Textbox502" Dpi="254" Weight="8635023" KeepTogether="true" Text=" " TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="190" UseBorderWidth="false" />
                 </Item1>
-                <Item2 Ref="191" ControlType="XRTableCell" Name="Textbox481" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item2 Ref="191" ControlType="XRTableCell" Name="Textbox481" Dpi="254" Weight="1137705" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="192" UseBorderWidth="false" />
                 </Item2>
-                <Item3 Ref="193" ControlType="XRTableCell" Name="Textbox482" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="TopLeft" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item3 Ref="193" ControlType="XRTableCell" Name="Textbox482" Dpi="254" Weight="1179156.5" KeepTogether="true" TextAlignment="MiddleCenter" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250" Font="Arial, 11pt">
                   <StylePriority Ref="194" UseBorderWidth="false" />
                 </Item3>
-                <Item4 Ref="195" ControlType="XRTableCell" Name="Textbox525" Dpi="254" Weight="5063885" KeepTogether="true" Text="كفاءة التهوية في المكاتب والقاعات" TextAlignment="MiddleCenter" Font="SKR HEAD1, 14pt" Padding="7,7,7,7,254" BorderColor="Black" Borders="All" BorderWidth="1" BorderDashStyle="Solid">
+                <Item4 Ref="195" ControlType="XRTableCell" Name="Textbox525" Dpi="254" Weight="5063885" KeepTogether="true" Text="كفاءة التهوية في المكاتب والقاعات" TextAlignment="MiddleCenter" Font="Arial, 11pt" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Solid" ForeColor="255,37,58,98" BackColor="255,242,245,250">
                   <StylePriority Ref="196" UseBorderWidth="false" UseTextAlignment="false" />
                 </Item4>
               </Cells>
             </Item19>
           </Rows>
         </Item11>
-        <Item12 Ref="197" ControlType="XRLabel" Name="Textbox22" Dpi="254" KeepTogether="true" Multiline="true" Text="توقيع الفاحص" TextAlignment="TopCenter" SizeF="306.51,86.46" LocationFloat="129.23,2150.881" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid" />
-        <Item13 Ref="198" ControlType="XRLabel" Name="elm122" Dpi="254" KeepTogether="true" Multiline="true" TextAlignment="TopRight" SizeF="1052.81,80.11" LocationFloat="654.7372,2157.231" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="Bottom" BorderWidth="1" BorderDashStyle="Dot">
+        <Item12 Ref="197" ControlType="XRLabel" Name="Textbox22" Dpi="254" KeepTogether="true" Multiline="true" Text="توقيع الفاحص" TextAlignment="MiddleCenter" SizeF="306.51,86.46" LocationFloat="129.23,2150.881" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98" />
+        <Item13 Ref="198" ControlType="XRLabel" Name="elm122" Dpi="254" KeepTogether="true" Multiline="true" TextAlignment="MiddleCenter" SizeF="1052.81,80.11" LocationFloat="654.7372,2157.231" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Dot" ForeColor="255,37,58,98" BackColor="255,242,245,250">
           <ExpressionBindings>
             <Item1 Ref="199" EventName="BeforePrint" PropertyName="Text" Expression="[DataColumn9]" />
           </ExpressionBindings>
         </Item13>
-        <Item14 Ref="200" ControlType="XRLabel" Name="Textbox21" Dpi="254" KeepTogether="true" Multiline="true" TextAlignment="TopLeft" SizeF="433.41,80.11" LocationFloat="83.82001,2210.88184" Font="Segoe UI, 12pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="Bottom" BorderWidth="3.53" BorderDashStyle="Dot" />
-        <Item15 Ref="201" ControlType="XRLabel" Name="Textbox20" Dpi="254" KeepTogether="true" Multiline="true" Text="الفحص بواسطة:" TextAlignment="TopLeft" SizeF="306.51,86.46" LocationFloat="1695.37732,2163.58081" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid" />
+        <Item14 Ref="200" ControlType="XRLabel" Name="Textbox21" Dpi="254" KeepTogether="true" Multiline="true" TextAlignment="MiddleCenter" SizeF="433.41,80.11" LocationFloat="83.82001,2210.88184" Font="Arial, 12pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="All" BorderWidth="0.75" BorderDashStyle="Dot" ForeColor="255,37,58,98" BackColor="255,242,245,250" />
+        <Item15 Ref="201" ControlType="XRLabel" Name="Textbox20" Dpi="254" KeepTogether="true" Multiline="true" Text="الفحص بواسطة:" TextAlignment="MiddleCenter" SizeF="306.51,86.46" LocationFloat="1695.37732,2163.58081" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98" />
       </Controls>
     </Item3>
     <Item4 Ref="202" ControlType="PageHeaderBand" Name="pageHeaderBand1" Dpi="254" HeightF="404.65" TextAlignment="TopLeft" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid">
@@ -366,31 +366,31 @@
             <Item1 Ref="204" EventName="BeforePrint" PropertyName="ImageSource" Expression="[Images.ID26755230_1633866080014672_299352282_n1]" />
           </ExpressionBindings>
         </Item1>
-        <Item2 Ref="205" ControlType="XRLabel" Name="Textbox1" Dpi="254" KeepTogether="true" Multiline="true" Text="صـنـدوق الـضـمـان الإجـتـمـاعـي" TextAlignment="TopLeft" SizeF="837.8099,100.54" LocationFloat="1183.38025,146.530029" Font="SKR HEAD1, 18pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid">
+        <Item2 Ref="205" ControlType="XRLabel" Name="Textbox1" Dpi="254" KeepTogether="true" Multiline="true" Text="صندوق الضمان الاجتماعي" TextAlignment="TopLeft" SizeF="837.8099,100.54" LocationFloat="1183.38025,146.530029" Font="Arial, 18pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98">
           <StylePriority Ref="206" UseTextAlignment="false" />
         </Item2>
-        <Item3 Ref="207" ControlType="XRLabel" Name="elm14" Dpi="254" KeepTogether="true" Multiline="true" TextAlignment="TopRight" SizeF="730.9369,100.54" LocationFloat="89.95002,149.820038" Font="SKR HEAD1, 18pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid">
+        <Item3 Ref="207" ControlType="XRLabel" Name="elm14" Dpi="254" KeepTogether="true" Multiline="true" TextAlignment="TopRight" SizeF="730.9369,100.54" LocationFloat="89.95002,149.820038" Font="Arial, 18pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98">
           <ExpressionBindings>
             <Item1 Ref="208" EventName="BeforePrint" PropertyName="Text" Expression="[DataColumn14]" />
           </ExpressionBindings>
           <StylePriority Ref="209" UseTextAlignment="false" />
         </Item3>
-        <Item4 Ref="210" ControlType="XRLabel" Name="Textbox2" Dpi="254" KeepTogether="true" Multiline="true" TextAlignment="TopLeft" SizeF="769.9899,100.54" LocationFloat="1214.132,257.19" Font="SKR HEAD1, 18pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid">
+        <Item4 Ref="210" ControlType="XRLabel" Name="Textbox2" Dpi="254" KeepTogether="true" Multiline="true" TextAlignment="TopLeft" SizeF="769.9899,100.54" LocationFloat="1214.132,257.19" Font="Arial, 18pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98">
           <ExpressionBindings>
             <Item1 Ref="211" EventName="BeforePrint" PropertyName="Text" Expression="[DataColumn29]" />
           </ExpressionBindings>
           <StylePriority Ref="212" UseTextAlignment="false" />
         </Item4>
-        <Item5 Ref="213" ControlType="XRLabel" Name="Textbox5" Dpi="254" KeepTogether="true" Multiline="true" Text="[DataColumn27]" TextAlignment="TopRight" SizeF="791.3969,100.540009" LocationFloat="29.4899769,250.360046" Font="SKR HEAD1, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="Black" Borders="None" BorderWidth="1" BorderDashStyle="Solid">
+        <Item5 Ref="213" ControlType="XRLabel" Name="Textbox5" Dpi="254" KeepTogether="true" Multiline="true" Text="[DataColumn27]" TextAlignment="TopRight" SizeF="791.3969,100.540009" LocationFloat="29.4899769,250.360046" Font="Arial, 14pt, style=Bold" Padding="7,7,7,7,254" BorderColor="255,203,213,225" Borders="None" BorderWidth="1" BorderDashStyle="Solid" ForeColor="255,37,58,98">
           <StylePriority Ref="214" UseFont="false" UseTextAlignment="false" />
         </Item5>
-        <Item6 Ref="215" ControlType="XRShape" Name="Line3" Dpi="254" LineWidth="5" Angle="90" SizeF="796.4,5" LocationFloat="29.48998,245.36" ForeColor="Black" Borders="All" BorderDashStyle="Solid">
+        <Item6 Ref="215" ControlType="XRShape" Name="Line3" Dpi="254" LineWidth="5" Angle="90" SizeF="796.4,5" LocationFloat="29.48998,245.36" ForeColor="255,183,146,68" Borders="All" BorderDashStyle="Solid" BorderColor="255,183,146,68" BorderWidth="0.75">
           <Shape Ref="216" ShapeName="Line" />
         </Item6>
-        <Item7 Ref="217" ControlType="XRShape" Name="Line4" Dpi="254" LineWidth="5" Angle="90" SizeF="681.7,5" LocationFloat="1210.692,247.07" ForeColor="Black" Borders="All" BorderDashStyle="Solid">
+        <Item7 Ref="217" ControlType="XRShape" Name="Line4" Dpi="254" LineWidth="5" Angle="90" SizeF="681.7,5" LocationFloat="1210.692,247.07" ForeColor="255,183,146,68" Borders="All" BorderDashStyle="Solid" BorderColor="255,183,146,68" BorderWidth="0.75">
           <Shape Ref="218" ShapeName="Line" />
         </Item7>
-        <Item8 Ref="219" ControlType="XRShape" Name="Line6" Dpi="254" Angle="90" SizeF="1811.53,5" LocationFloat="129.23,357.73" ForeColor="Black" Borders="All" BorderDashStyle="Solid">
+        <Item8 Ref="219" ControlType="XRShape" Name="Line6" Dpi="254" Angle="90" SizeF="1811.53,5" LocationFloat="129.23,357.73" ForeColor="255,183,146,68" Borders="All" BorderDashStyle="Solid" BorderColor="255,183,146,68" BorderWidth="0.75">
           <Shape Ref="220" ShapeName="Line" />
         </Item8>
       </Controls>

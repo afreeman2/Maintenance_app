@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Maintenance_app.Models;
+namespace Maintenance_app.models;
 
 public partial class T_Observer
 {
@@ -13,7 +13,7 @@ public partial class T_Observer
 
     public DateOnly Action_Date { get; set; }
 
-    public int User_id { get; set; }
+    public int User_Nam { get; set; }
 
     public byte Action_Type { get; set; }
 
@@ -33,5 +33,7 @@ public partial class T_Observer
 
     public string Location { get; set; }
 
-    public virtual T_SystemUser User { get; set; }
+    public virtual T_Location T_Location { get; set; }
+
+    public virtual T_SystemUser T_SystemUser { get; set; }
 }

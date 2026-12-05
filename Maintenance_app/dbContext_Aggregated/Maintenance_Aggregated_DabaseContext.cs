@@ -2,7 +2,7 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
-using Maintenance_app.Models_Aggregated;
+using Maintenance_app.models_Aggregated;
 using Microsoft.EntityFrameworkCore;
 
 namespace Maintenance_app.dbContext_Aggregated;

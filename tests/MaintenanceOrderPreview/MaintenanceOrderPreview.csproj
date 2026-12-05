@@ -53,10 +53,6 @@
     </Reference>
     <None Include="../../Maintenance_app/Reports/*.rdlc" Link="Reports/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Maintenance_app/Reports/chart_report.repx" Link="Reports/chart_report.repx" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="D:\GitHub\Maintenance_services\Maintenance_services\bin\x64\Release\Reports\new_Daly_Check.rdlc" Link="Reports\new_Daly_Check.rdlc" CopyToOutputDirectory="PreserveNewest" />
-    <!-- نفس قوالب الكشوف الموروثة التي تستخدمها نافذة التقارير؛ تُنسخ للاختبار كي نتحقق من التصدير فعليًا. -->
-    <None Include="D:\GitHub\Maintenance_services\Maintenance_services\bin\Debug\Reports\Maint_grop.rdlc" Link="Reports\Maint_grop.rdlc" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="D:\GitHub\Maintenance_services\Maintenance_services\bin\Debug\Reports\Maint_grop_date.rdlc" Link="Reports\Maint_grop_date.rdlc" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="D:\GitHub\Maintenance_services\Maintenance_services\bin\Debug\Reports\Maint_grop_Build.rdlc" Link="Reports\Maint_grop_Build.rdlc" CopyToOutputDirectory="PreserveNewest" />
+    <!-- تنسخ القوالب المحلية نفسها التي يشملها تجميع Reports أعلاه. -->
   </ItemGroup>
 </Project>

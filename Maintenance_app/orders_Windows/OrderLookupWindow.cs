@@ -1,7 +1,7 @@
 using DevExpress.Xpf.Core;
 using DevExpress.Xpf.Editors;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
 using System.Windows;

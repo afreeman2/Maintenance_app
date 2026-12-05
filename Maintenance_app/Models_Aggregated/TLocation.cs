@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Maintenance_app.Models_Aggregated;
+namespace Maintenance_app.models_Aggregated;
 
 public partial class TLocation
 {

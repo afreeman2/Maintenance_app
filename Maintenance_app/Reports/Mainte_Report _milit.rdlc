@@ -884,7 +884,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value> التابعون لوحدة الخدمات والعلاقات/ بقسم الشؤون الإدارية والخدمات </Value>
+                <Value>=IIF(First(Fields!elm15.Value, "DataSet1") = "رئيس قسم الصيانة والخدمات", "التابعون لوحدة شؤون الخدمات / قسم الصيانة والخدمات", "التابعون لوحدة الخدمات والعلاقات / قسم الشؤون الإدارية والخدمات")</Value>
                 <Style>
                   <FontFamily>Segoe UI</FontFamily>
                   <FontSize>12pt</FontSize>
@@ -1571,7 +1571,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>قسم الشؤون الإدارية والخدمات</Value>
+                  <Value>=IIF(First(Fields!elm15.Value, "DataSet1") = "رئيس قسم الصيانة والخدمات", "قسم الصيانة والخدمات / وحدة شؤون الخدمات", "وحدة الخدمات والعلاقات")</Value>
                   <Style>
                     <FontFamily />
                     <FontSize>18pt</FontSize>
@@ -1607,7 +1607,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>وحدة الخدمات والعلاقات</Value>
+                  <Value>=IIF(First(Fields!elm15.Value, "DataSet1") = "رئيس قسم الصيانة والخدمات", "إدارة الشؤون الإدارية والخدمات", "قسم الشؤون الإدارية والخدمات")</Value>
                   <Style>
                     <FontFamily />
                     <FontSize>18pt</FontSize>
@@ -1697,7 +1697,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>رئيس وحدة الخدمات والعلاقات</Value>
+                  <Value>=First(Fields!elm15.Value, "DataSet1")</Value>
                   <Style>
                     <FontFamily>Segoe UI</FontFamily>
                     <FontSize>12pt</FontSize>
@@ -1778,7 +1778,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>رئيس قسم الشؤون الإدارية والخدمات</Value>
+                  <Value>=First(Fields!elm16.Value, "DataSet1")</Value>
                   <Style>
                     <FontFamily>Segoe UI</FontFamily>
                     <FontSize>12pt</FontSize>

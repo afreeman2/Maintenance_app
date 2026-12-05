@@ -43,7 +43,7 @@ namespace Maintenance_app.dbContext
                 foruser = user.foruser,
                 formangreq = user.formangreq,
                 branch_report = user.branch_report,
-                OperationCount = db.T_Observers.LongCount(log => log.User_id == user.User_ID)
+                OperationCount = db.T_Observers.LongCount(log => log.User_Nam == user.User_ID)
             });
         #endregion
     }

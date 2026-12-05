@@ -80,6 +80,8 @@
       <LastGenOutput>DataSet1.Designer.cs</LastGenOutput>
     </None>
     <None Update="Reports\*.rdlc" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- استبعاد قالبَي الفحص اليومي القديمين لأن نافذتي الفحص تستخدمان REPX الآن. -->
+    <None Remove="Reports\new_Daly_Check*.rdlc" />
     <None Update="dataSet\sub_data.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>sub_data.Designer.cs</LastGenOutput>
@@ -294,9 +296,7 @@
     <None Include="bin\x64\Release\net10.0-windows\Reports\Maint_grop_HeadersByBranch.repx" />
     <None Include="bin\x64\Release\net10.0-windows\Reports\Maint_grop_Technician.repx" />
     <None Include="bin\x64\Release\net10.0-windows\Reports\new_Daly_Check" />
-    <None Include="bin\x64\Release\net10.0-windows\Reports\new_Daly_Check.rdlc" />
     <None Include="bin\x64\Release\net10.0-windows\Reports\new_Daly_Check.repx" />
-    <None Include="bin\x64\Release\net10.0-windows\Reports\new_Daly_Check_serv.rdlc" />
     <None Include="bin\x64\Release\net10.0-windows\Reports\new_Daly_Check_serv.repx" />
     <None Include="bin\x64\Release\net10.0-windows\Reports\parts.repx" />
     <None Include="bin\x64\Release\net10.0-windows\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll" />
@@ -721,9 +721,7 @@
     <None Include="bin\x64\Release\net10.0-windows\win-x64\Reports\Maint_grop_HeaderOnly.repx" />
     <None Include="bin\x64\Release\net10.0-windows\win-x64\Reports\Maint_grop_HeadersByBranch.repx" />
     <None Include="bin\x64\Release\net10.0-windows\win-x64\Reports\Maint_grop_Technician.repx" />
-    <None Include="bin\x64\Release\net10.0-windows\win-x64\Reports\new_Daly_Check.rdlc" />
     <None Include="bin\x64\Release\net10.0-windows\win-x64\Reports\new_Daly_Check.repx" />
-    <None Include="bin\x64\Release\net10.0-windows\win-x64\Reports\new_Daly_Check_serv.rdlc" />
     <None Include="bin\x64\Release\net10.0-windows\win-x64\Reports\new_Daly_Check_serv.repx" />
     <None Include="bin\x64\Release\net10.0-windows\win-x64\Reports\parts.repx" />
     <None Include="bin\x64\Release\net10.0-windows\win-x64\ru\Microsoft.CodeAnalysis.resources.dll" />
@@ -1057,12 +1055,8 @@
     <None Include="bin\x64\Release\net10.0-windows\zh-Hant\System.ServiceModel.NetFramingBase.resources.dll" />
     <None Include="bin\x64\Release\net10.0-windows\zh-Hant\System.ServiceModel.NetTcp.resources.dll" />
     <None Include="bin\x64\Release\net10.0-windows\zh-Hant\System.ServiceModel.Primitives.resources.dll" />
-    <!-- قالب الفحص اليومي كما هو في مصدر المنظومة القديمة المعتمد. -->
-    <None Include="D:\GitHub\Maintenance_services\Maintenance_services\bin\x64\Release\Reports\new_Daly_Check.rdlc" Link="Reports\new_Daly_Check.rdlc" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <!-- قوالب كشف الصيانة المعتمدة في المنظومة القديمة؛ تربط كما هي للطباعة دون إعادة تصميمها. -->
-    <None Include="D:\GitHub\Maintenance_services\Maintenance_services\bin\Debug\Reports\Maint_grop.rdlc" Link="Reports\Maint_grop.rdlc" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="D:\GitHub\Maintenance_services\Maintenance_services\bin\Debug\Reports\Maint_grop_date.rdlc" Link="Reports\Maint_grop_date.rdlc" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="D:\GitHub\Maintenance_services\Maintenance_services\bin\Debug\Reports\Maint_grop_Build.rdlc" Link="Reports\Maint_grop_Build.rdlc" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- تستخدم نافذة التقارير قوالب المشروع المحلية؛ لا تعتمد على مخرجات مسار خارجي قديم. -->
+    <None Update="Reports\Maint_grop.rdlc;Reports\Maint_grop_date.rdlc;Reports\Maint_grop_Build.rdlc" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

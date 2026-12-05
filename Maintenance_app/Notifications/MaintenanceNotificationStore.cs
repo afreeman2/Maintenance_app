@@ -1,5 +1,5 @@
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.orders_Windows;
 using Microsoft.EntityFrameworkCore;
 using Maintenance.Shared;
@@ -105,7 +105,7 @@ public sealed class MaintenanceNotificationStore
         this.createContext = createContext;
     }
 
-    public async Task<List<MaintenanceNotice>> LoadAsync(T_SystemUser? user, CancellationToken cancellationToken = default)
+    public async Task<List<MaintenanceNotice>> LoadAsync(T_SystemUser? user, short branchId, CancellationToken cancellationToken = default)
     {
         if (!MaintenanceNoticeAccess.CanView(user))
         {
@@ -145,7 +145,8 @@ public sealed class MaintenanceNotificationStore
                 ReportState = row.ReportState, Notes = row.Notes ?? string.Empty
             });
         }
-        notices.AddRange(await MaintenanceRequestInboxStore.LoadAsync(db, cancellationToken));
+        // إشعارات الطلبات تنتمي إلى فرع صاحب الطلب، لا إلى فرع مرحلة الإجراء.
+        notices.AddRange(await MaintenanceRequestInboxStore.LoadAsync(db, branchId, cancellationToken));
         return notices;
     }
 

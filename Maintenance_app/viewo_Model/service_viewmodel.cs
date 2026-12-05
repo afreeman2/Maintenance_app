@@ -8,7 +8,7 @@ using DevExpress.Mvvm.Xpf;
 using DevExpress.Xpf.Core;
 using Maintenance_app.DatabContext;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using System.Collections;
 
 using Microsoft.EntityFrameworkCore;

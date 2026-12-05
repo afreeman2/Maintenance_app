@@ -1,5 +1,5 @@
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.orders_Windows;
 using Maintenance.Shared;
 using Microsoft.EntityFrameworkCore;
@@ -12,7 +12,8 @@ public static class MaintenanceRequestWorkflow
     #region إصدار التكليف وإلغاء التنفيذ وتغيير الإنهاء
     public static async Task LinkAsync(Maintenance_DabaseContext db, long requestId, MaintenanceOrderKey key)
     {
-        var request = await db.T_Notif_Action_Users.SingleAsync(x => x.ID == requestId);
+        var requests = CurrentBranchRequests(db);
+        var request = await requests.SingleAsync(x => x.ID == requestId);
         if (!RequestProtocol.CanAssign(request.OP_ID, request.MaintenanceCosts_No))
             throw new InvalidOperationException("الطلب لم يعد متاحًا لإصدار تكليف؛ أعد تحديث الإشعارات.");
         await EnsureUniqueOrderAsync(db, key);
@@ -52,21 +53,43 @@ public static class MaintenanceRequestWorkflow
         }
     }
 
+    // طلبات العملاء لا تحمل الفرع؛ نحددها من حساب صاحب الطلب في جدول مستخدمي التطبيق نفسه.
+    private static IQueryable<T_Notif_Action_User> CurrentBranchRequests(Maintenance_DabaseContext db)
+    {
+        var requests = db.T_Notif_Action_Users.AsQueryable();
+        short branchId = App.Branch_ID;
+        // لا نسمح بمعالجة طلب عند غياب الفرع، ونطابق User_ID مع حساب تطبيق طلب الصيانة.
+        return branchId > 0
+            ? requests.Where(request => db.T_Maintenance_request_Users.Any(user => user.User_ID == request.User_ID && user.Branch_ID == branchId))
+            : requests.Where(_ => false);
+    }
+
+    // سجل الإجراء لا يحمل فرع المالك؛ يُعزل عبر حساب صاحب الطلب لا عبر رقم المرحلة.
+    private static IQueryable<T_Notif_Action> CurrentBranchActions(Maintenance_DabaseContext db, long userId)
+    {
+        short branchId = App.Branch_ID;
+        var actions = db.T_Notif_Actions.Where(action => action.User_ID == userId).AsQueryable();
+        return branchId > 0
+            ? actions.Where(action => db.T_Maintenance_request_Users.Any(user => user.User_ID == action.User_ID && user.Branch_ID == branchId))
+            : actions.Where(_ => false);
+    }
+
     private static async Task<List<T_Notif_Action_User>> LinkedAsync(Maintenance_DabaseContext db, MaintenanceOrderKey key)
     {
-        var rows = await db.T_Notif_Action_Users.Where(x => x.MaintenanceCosts_No == key.Number).ToListAsync();
+        var rows = await CurrentBranchRequests(db).Where(x => x.MaintenanceCosts_No == key.Number).ToListAsync();
         if (rows.Count > 0) await EnsureUniqueOrderAsync(db, key);
         return rows;
     }
     private static async Task EnsureUniqueOrderAsync(Maintenance_DabaseContext db, MaintenanceOrderKey key)
     {
         // جداول الطلبات القديمة لا تحمل الموقع؛ نرفض الربط الملتبس بدل تعديل طلب فرع آخر.
-        if (await db.T_Emergency_MaintenanceCosts.CountAsync(x => x.Emergency_MaintenanceCosts_No == key.Number) > 1)
+        if (await db.T_Emergency_MaintenanceCosts.CountAsync(x => x.Branch_ID == key.BranchId
+            && x.Emergency_MaintenanceCosts_No == key.Number) > 1)
             throw new InvalidOperationException("رقم التكليف مكرر بين المواقع؛ لا يمكن تحديد الطلب المرتبط بأمان.");
     }
     private static async Task SetOperationAsync(Maintenance_DabaseContext db, T_Notif_Action_User request, int operation, bool final)
     {
-        var action = await db.T_Notif_Actions.Where(x => x.DOC_ID == request.ID && x.User_ID == request.User_ID)
+        var action = await CurrentBranchActions(db, request.User_ID).Where(x => x.DOC_ID == request.ID)
             .OrderByDescending(x => x.rendate).ThenByDescending(x => x.ID).FirstOrDefaultAsync();
         // إذا أُعيد التكليف قبل استلام الإلغاء، نبقي حدث الإلغاء ونكتب الرد الجديد في سجل مستقل.
         if (operation == RequestProtocol.Executing && request.OP_ID == RequestProtocol.ExecutionCancelled && request.state == 0)

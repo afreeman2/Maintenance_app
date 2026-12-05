@@ -1,7 +1,7 @@
 using DevExpress.Xpf.Editors;
 using Maintenance_app.Dashboard;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using MahApps.Metro.Controls;
 using Microsoft.EntityFrameworkCore;
 using System.Windows;

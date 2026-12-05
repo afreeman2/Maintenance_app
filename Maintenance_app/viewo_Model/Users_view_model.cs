@@ -1,5 +1,5 @@
 ﻿using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using DevExpress.Data.Filtering;
 using DevExpress.Data.Linq;
 using DevExpress.Mvvm;

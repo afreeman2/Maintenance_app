@@ -1,4 +1,5 @@
-using Maintenance_app.Models;
+using Maintenance_app.models;
+using System.Windows;
 using System.Windows.Input;
 using MenuItem = System.Windows.Controls.MenuItem;
 
@@ -22,8 +23,10 @@ public partial class MainWindow
         SupportManagementsMenu.IsEnabled = SupportSectionsMenu.IsEnabled = user?.mang_check == true;
         report_mnue.IsEnabled = statistics_mnue.IsEnabled = user?.formaintrepo == true;
         // تبقى صلاحية الحساب شرطًا إضافيًا عندما تكون ميزة التقارير متاحة في النسخة.
-        BranchReportsMenu.IsEnabled = DeploymentEdition.IncludesBranchReports && user?.branch_report == true;
+        BranchReportsMenu.Visibility = CanViewBranchReports() ? Visibility.Visible : Visibility.Collapsed;
+        BranchReportsMenu.IsEnabled = CanViewBranchReports();
         opt.IsEnabled = user?.foruser == true;
+        ObserverMenu.IsEnabled = user?.foruser == true;
         // نماذج الفحص اليومية وكلمة مرور الحساب متاحة للمستخدم المسجّل وفق السلوك المعتمد.
         DailyInspectionMenu.IsEnabled = DailyInspectionSERVICEMenu.IsEnabled = cha.IsEnabled = user is not null;
 
@@ -32,6 +35,11 @@ public partial class MainWindow
         if (!BranchReportsMenu.IsEnabled) branchReportsWindow?.Close();
         CommandManager.InvalidateRequerySuggested();
     }
+
+    // تقارير الفروع متاحة لمستخدم مخوّل بعد تسجيل الدخول من الفرع رقم 21 فقط.
+    private static bool CanViewBranchReports() => DeploymentEdition.IncludesBranchReports
+        && WorkspaceUser?.branch_report == true
+        && App.Branch_ID == 21;
 
     // تنفّذ بطاقة الوصول السريع أمر القائمة نفسه، بما فيه أوامر إعدادات الحساب الموجّهة.
     private void ExecuteWorkspaceTarget(MenuItem target)

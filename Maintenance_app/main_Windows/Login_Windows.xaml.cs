@@ -4,7 +4,7 @@ using MahApps.Metro.Controls;
 using Maintenance_app.converts;
 using Maintenance_app.DatabContext;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -19,6 +19,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Microsoft.EntityFrameworkCore;
 using Application = System.Windows.Application;
 using MessageBox = System.Windows.MessageBox;
 
@@ -32,6 +33,10 @@ namespace Maintenance_app.main_Windows
         #region تهيئة نافذة الدخول وتحميل المستخدمين
         // تحتفظ القائمة بالمستخدمين النشطين لاختيار الحساب قبل التحقق من كلمة مروره.
         ObservableCollection<T_SystemUser> users_list;
+        // يحتفظ بمواقع الفرع المختار ويرفض نتائج التحميل التي تعود بعد تغيير الفرع.
+        private List<T_Location> _branchLocations = new();
+        private int _branchLoadRevision;
+
         public Login_Windows()
         {
             InitializeComponent();
@@ -49,17 +54,23 @@ namespace Maintenance_app.main_Windows
 
                 await using var db = new Maintenance_DabaseContext(DbContextHelper.Options);
 
-                var users = await db.T_SystemUsers.Where(k=> k.st==true)
+                var branches = await db.T_Branches
+                    .Where(branch => branch.st == true)
                     .AsNoTracking()
+                    .OrderBy(branch => branch.Branch)
+                    .ThenBy(branch => branch.Branch_ID)
                     .ToListAsync();
-                users_list = new ObservableCollection<T_SystemUser>(users);
-                App.Branch_Name = db.T_Branches.Where(k=> k.st==true).FirstOrDefault()?.Branch;
-                App.location = db.T_Locations.Take(1).AsNoTracking().Include(l => l.Branch).FirstOrDefault();
-                //                await db.Database;
-                //.SqlQuery<int>($"SELECT YEAR(GETDATE()) AS Value")
-                //.SingleAsync();
-                cboUserFullName.ItemsSource = users_list;
-                cboUserFullName.Focus();
+
+                // يبدأ الدخول باختيار الفرع؛ ولا تُحمّل الحسابات إلا بعد تحديده.
+                cboBranch.ItemsSource = branches;
+                cboUserFullName.ItemsSource = null;
+                users_list = new ObservableCollection<T_SystemUser>();
+                _branchLocations.Clear();
+
+                if (branches.Count == 1)
+                    cboBranch.SelectedItem = branches[0];
+                else
+                    cboBranch.Focus();
 
             }
             catch (Exception ex)
@@ -69,6 +80,35 @@ namespace Maintenance_app.main_Windows
 
 
             }
+        }
+
+        private async Task LoadUsersForBranchAsync(short branchId)
+        {
+            int revision = ++_branchLoadRevision;
+            await using var db = new Maintenance_DabaseContext(DbContextHelper.Options);
+
+            // تقصر قائمة الحسابات والمواقع على الفرع المختار كي لا تختلط سجلات الفروع.
+            var users = await db.T_SystemUsers
+                .Where(user => user.st == true && user.Branch_ID == branchId)
+                .AsNoTracking()
+                .OrderBy(user => user.User_Name)
+                .ToListAsync();
+
+            var locations = await db.T_Locations
+                .Where(location => location.Branch_ID == branchId)
+                .AsNoTracking()
+                .Include(location => location.Branch)
+                .OrderBy(location => location.Location_ID)
+                .ToListAsync();
+
+            if (revision != _branchLoadRevision || cboBranch.SelectedItem is not T_Branch selectedBranch || selectedBranch.Branch_ID != branchId)
+                return;
+
+            _branchLocations = locations;
+            users_list = new ObservableCollection<T_SystemUser>(users);
+            cboUserFullName.ItemsSource = users_list;
+            cboUserFullName.SelectedItem = null;
+            cboUserFullName.Focus();
         }
         private void LoginSurface_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -91,7 +131,13 @@ namespace Maintenance_app.main_Windows
         {
 
 
-            FieldFeedback.Clear(cboUserFullName); FieldFeedback.Clear(txbPassword);
+            FieldFeedback.Clear(cboBranch); FieldFeedback.Clear(cboUserFullName); FieldFeedback.Clear(txbPassword);
+
+            if (cboBranch.SelectedItem is not T_Branch selectedBranch)
+            {
+                FieldFeedback.Reject(cboBranch, "اختر الفرع.");
+                return;
+            }
 
             // تحقق المطلوب عند تنفيذ الأمر، ثم ركّز أول خانة ناقصة قبل فك بيانات الحساب.
             if (cboUserFullName.SelectedItem is not T_SystemUser)
@@ -108,6 +154,12 @@ namespace Maintenance_app.main_Windows
             {
 
                 this_us = (T_SystemUser)cboUserFullName.SelectedItem;
+
+                if (this_us.Branch_ID != selectedBranch.Branch_ID)
+                {
+                    FieldFeedback.Reject(cboUserFullName, "حساب المستخدم لا يتبع الفرع المختار.");
+                    return;
+                }
 
                
 
@@ -128,6 +180,17 @@ namespace Maintenance_app.main_Windows
             }
 
 
+            var selectedLocation = _branchLocations.FirstOrDefault();
+            if (selectedLocation is null)
+            {
+                Maintenance_app.Dashboard.UiMessages.Show(this, "منظومة الخدمات والصيانة", "لا يوجد موقع مسجل للفرع المختار.", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // تحفظ الجلسة رقم الفرع واسمه وموقعًا تابعًا له قبل فتح النوافذ المعتمدة عليهما.
+            App.Branch_ID = selectedBranch.Branch_ID;
+            App.Branch_Name = selectedBranch.Branch;
+            App.location = selectedLocation;
             App.usname = cboUserFullName.Text;
             App.login_user = this_us;
             App.appuser = this_us;
@@ -158,6 +221,29 @@ namespace Maintenance_app.main_Windows
                 Maintenance_app.Dashboard.UiMessages.Show(this, "تعذّر تسجيل الدخول", $"خطأ {ex.Message}", MessageBoxButton.OK, MessageBoxImage.Error);
 
 
+            }
+        }
+
+        private async void cboBranch_SelectionChanged(object sender, RoutedEventArgs e)
+        {
+            _branchLoadRevision++;
+            FieldFeedback.Clear(cboBranch);
+            FieldFeedback.Clear(cboUserFullName);
+            FieldFeedback.Clear(txbPassword);
+            _branchLocations.Clear();
+            cboUserFullName.ItemsSource = null;
+            cboUserFullName.SelectedItem = null;
+
+            if (cboBranch.SelectedItem is not T_Branch branch)
+                return;
+
+            try
+            {
+                await LoadUsersForBranchAsync(branch.Branch_ID);
+            }
+            catch (Exception ex)
+            {
+                Maintenance_app.Dashboard.UiMessages.Show(this, "منظومة الخدمات والصيانة", "تعذر تحميل حسابات الفرع. " + ex.GetBaseException().Message, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

@@ -114,7 +114,20 @@ x:Class="Maintenance_app.main_Windows.Login_Windows" dx:ThemeManager.ThemeName="
                     <Border Width="42" Height="4" Background="{StaticResource Dcms.Gold}" CornerRadius="2" HorizontalAlignment="Left" Margin="0,0,0,18"/>
                     <TextBlock FontSize="30" FontWeight="Bold" Foreground="{StaticResource Dcms.Deep}" HorizontalAlignment="Center"><Run FlowDirection="RightToLeft" Language="ar-ly" Text="تسجيل الدخول"/></TextBlock>
                     <TextBlock Text="سجّل الدخول لاصدار اومر الصيانة وانجازها." FontSize="14" Foreground="{StaticResource Dcms.Muted}" Margin="0,8,0,20" TextWrapping="Wrap" HorizontalAlignment="Center"/>
-                    <Label Content="المستخدم" Target="{Binding ElementName=cboUserFullName}" Padding="0" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Dcms.Ink}" Margin="0,0,0,9"/>
+                    <Label Content="الفرع" Target="{Binding ElementName=cboBranch}" Padding="0" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Dcms.Ink}" Margin="0,0,0,9"/>
+                    <Border Style="{StaticResource Dcms.Field}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="46"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <iconPacks:PackIconMaterial Kind="SourceBranch" Width="21" Height="21" Foreground="{StaticResource Dcms.Primary}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            <!-- يعرض اسم الفرع فقط، وتبقى Branch_ID قيمة الاختيار الداخلية. -->
+                            <dxe:ComboBoxEdit dx:ThemeManager.ThemeName="Win11Light" x:Name="cboBranch" Style="{StaticResource Client.Input}" Grid.Column="1" FontSize="16" Height="48" DisplayMember="BranchDisplay" ValueMember="Branch_ID" IsTextEditable="False" ImmediatePopup="True" NullText="اختر الفرع" ShowBorder="False" Background="Transparent" BorderThickness="0" Padding="8,0" Foreground="{StaticResource Dcms.Ink}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" TabIndex="0" SelectedIndexChanged="cboBranch_SelectionChanged" AutomationProperties.Name="الفرع"/>
+                        </Grid>
+                    </Border>
+                    <TextBlock x:Name="BranchError" Style="{StaticResource Client.ErrorText}" Tag="{Binding ElementName=cboBranch}"/>
+                    <Label Content="المستخدم" Target="{Binding ElementName=cboUserFullName}" Padding="0" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Dcms.Ink}" Margin="0,14,0,9"/>
                     <Border Style="{StaticResource Dcms.Field}">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -122,7 +135,7 @@ x:Class="Maintenance_app.main_Windows.Login_Windows" dx:ThemeManager.ThemeName="
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <iconPacks:PackIconMaterial Kind="AccountOutline" Width="21" Height="21" Foreground="{StaticResource Dcms.Primary}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                            <dxe:ComboBoxEdit dx:ThemeManager.ThemeName="Win11Light" x:Name="cboUserFullName" Style="{StaticResource Client.Input}" ShowError="False" ShowErrorToolTip="False" Grid.Column="1" FontSize="16" Height="48" ItemsSource="{Binding T_SystemUser}" DisplayMember="User_Name" ValueMember="User_ID" IsTextEditable="False" ImmediatePopup="True" NullText="اختر المستخدم" ShowBorder="False" Background="Transparent" BorderThickness="0" Padding="8,0" Foreground="{StaticResource Dcms.Ink}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" TabIndex="0" PreviewKeyUp="cboUserFullName_PreviewKeyUp" SelectedIndexChanged="cboUserFullName_SelectionChanged" AutomationProperties.Name="اسم المستخدم"/>
+                            <dxe:ComboBoxEdit dx:ThemeManager.ThemeName="Win11Light" x:Name="cboUserFullName" Style="{StaticResource Client.Input}" ShowError="False" ShowErrorToolTip="False" Grid.Column="1" FontSize="16" Height="48" ItemsSource="{Binding T_SystemUser}" DisplayMember="User_Name" ValueMember="User_ID" IsTextEditable="False" ImmediatePopup="True" NullText="اختر المستخدم" ShowBorder="False" Background="Transparent" BorderThickness="0" Padding="8,0" Foreground="{StaticResource Dcms.Ink}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" TabIndex="1" PreviewKeyUp="cboUserFullName_PreviewKeyUp" SelectedIndexChanged="cboUserFullName_SelectionChanged" AutomationProperties.Name="اسم المستخدم"/>
                         </Grid>
                     </Border>
                     <TextBlock x:Name="UserError" Style="{StaticResource Client.ErrorText}" Tag="{Binding ElementName=cboUserFullName}"/>

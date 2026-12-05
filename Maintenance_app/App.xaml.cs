@@ -3,7 +3,7 @@ using DevExpress.Xpf.Printing;
 using Maintenance_app.converts;
 using Maintenance_app.dataSet;
 using Maintenance_app.main_Windows;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Win32;
 using System.Collections.ObjectModel;
@@ -31,6 +31,8 @@ namespace Maintenance_app
          public static T_Location location { get; set; }
         public static ObservableCollection<T_Section> _listclass { get; set; }
         public static T_SystemUser login_user { get; set; }
+        // رقم الفرع المحدد في شاشة الدخول هو مفتاح نطاق الجلسة الحالي.
+        public static short Branch_ID { get; set; }
         public static string Branch_Name { get; set; }
         public static T_SystemUser appuser { get; set; }
         // تُقرأ بيانات الاتصال من إعدادات التثبيت أو التسجيل عند بدء التشغيل.

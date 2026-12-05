@@ -10,7 +10,7 @@ using Maintenance_app.Dashboard;
 using Maintenance_app.DatabContext;
 using Maintenance_app.dataSet;
 using Maintenance_app.dbContext;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.orders_Windows;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Reporting.WinForms;
@@ -122,8 +122,9 @@ namespace Maintenance_app.Reports
 
 
             row = dataSet.DataTable1.NewRow();
-            row["DataColumn29"] = App.location.Branch_ID == 21 ? "ادارة الشؤون الادارية والخدمات" : "قسم الشؤون الادارية والخدمات";
-            row["DataColumn27"] = App.location.Branch_ID == 21 ? "قسم الصيانة والخدمات / وحدة شؤون الخدمات" : "وحدة الخدمات والعلاقات";
+            var reportTitles = MaintenanceBranchReportHeader.ForBranch(building.Branch_ID);
+            row["DataColumn29"] = reportTitles.Unit;
+            row["DataColumn27"] = reportTitles.Department;
 
             row["DataColumn14"] = branch ?? App.Branch_Name ?? "";
             row["DataColumn7"] = building.Location ?? "";
@@ -133,6 +134,7 @@ namespace Maintenance_app.Reports
             row["DataColumn20"] = date.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
             dataSet.DataTable1.Rows.Add(row);
             //}
+            // تحميل قالب REPX المخصص للفحص اليومي لشركة الخدمات للمعاينة والطباعة.
             XtraReport rb = XtraReport.FromFile(Path.Combine(AppContext.BaseDirectory, "Reports", "new_Daly_Check_serv.repx"), true);
             rb.DataSource = dataSet;
             rb.DataMember = "DataTable1";
@@ -245,7 +247,6 @@ namespace Maintenance_app.Reports
             });
             preview.Closed += pr_close;
 
-            //var report = new LocalReport { Repo
         }
         private void pr_close(object? sender, EventArgs e)
         {

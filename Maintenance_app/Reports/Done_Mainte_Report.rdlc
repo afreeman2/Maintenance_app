@@ -1378,7 +1378,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>قسم الشؤون الإدارية والخدمات</Value>
+                  <Value>=IIF(First(Fields!elm15.Value, "DataSet1") = "رئيس قسم الصيانة والخدمات", "قسم الصيانة والخدمات / وحدة شؤون الخدمات", "وحدة الخدمات والعلاقات")</Value>
                   <Style>
                     <FontFamily>SKR HEAD1</FontFamily>
                     <FontSize>18pt</FontSize>
@@ -1414,7 +1414,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>وحدة الخدمات والعلاقات</Value>
+                  <Value>=IIF(First(Fields!elm15.Value, "DataSet1") = "رئيس قسم الصيانة والخدمات", "إدارة الشؤون الإدارية والخدمات", "قسم الشؤون الإدارية والخدمات")</Value>
                   <Style>
                     <FontFamily>SKR HEAD1</FontFamily>
                     <FontSize>18pt</FontSize>
@@ -1540,7 +1540,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>إسم المشرف:</Value>
+                  <Value>=First(Fields!elm15.Value, "DataSet1")</Value>
                   <Style>
                     <FontFamily>SKR HEAD1</FontFamily>
                     <FontSize>14pt</FontSize>

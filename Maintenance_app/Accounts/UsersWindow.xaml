@@ -12,9 +12,11 @@
                  xmlns:conv="clr-namespace:Maintenance_app.converts"
 
                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:Maintenance_app.converts;assembly=Maintenance_app"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:local="clr-namespace:Maintenance_app.converts;assembly=Maintenance_app"
                  mc:Ignorable="d"  
-                 dx:ThemeManager.ThemeName="None" Title="إدارة المستخدمين والصلاحيات"
+                 dx:ThemeManager.ThemeName="None" 
+                 Title="إدارة المستخدمين والصلاحيات"
                  Height="780" Width="1250" MinHeight="650" MinWidth="950"
                  BorderBrush="{x:Null}" WindowStyle="None" AllowsTransparency="True"
                  ShowTitleBar="False" IsCloseButtonEnabled="False" ShowCloseButton="False"
@@ -404,9 +406,11 @@
                                     <CheckBox TabIndex="111" PreviewKeyUp="chkEciver_PreviewKeyUp" dx:ThemeManager.ThemeName="Win11Light" x:Name="chkEciver" Content="المباني" Style="{StaticResource PermissionCheck}" IsChecked="{Binding forbuild, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,0" />
                                     <CheckBox TabIndex="112" PreviewKeyUp="chkEmail_PreviewKeyUp" dx:ThemeManager.ThemeName="Win11Light" x:Name="chkEmail" Content="إدارة المستخدمين" Style="{StaticResource PermissionCheck}" IsChecked="{Binding foruser, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,0" />
                                     <CheckBox TabIndex="113" PreviewKeyUp="chkWhatsapp_PreviewKeyUp" dx:ThemeManager.ThemeName="Win11Light" x:Name="chkWhatsapp" Content="المقرات" Style="{StaticResource PermissionCheck}" IsChecked="{Binding forlocation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,-1" />
-                                    <CheckBox TabIndex="114" PreviewKeyUp="CompletionPermission_PreviewKeyUp" x:Name="CompletionPermission" Content="إنهاء الصيانة"
+                                    <CheckBox TabIndex="114"  dx:ThemeManager.ThemeName="Win11Light" PreviewKeyUp="CompletionPermission_PreviewKeyUp" x:Name="CompletionPermission" Content="إنهاء الصيانة"
                                               Style="{StaticResource PermissionCheck}" IsChecked="{Binding fordon, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,0" />
-                                    <CheckBox TabIndex="115" PreviewKeyUp="chkNewYear_PreviewKeyUp" dx:ThemeManager.ThemeName="Win11Light" x:Name="chkNewYear" Content="تقارير الفروع" Style="{StaticResource PermissionCheck}" IsChecked="{Binding branch_report, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,0" />
+                                   
+                                    <CheckBox TabIndex="115"
+                                              PreviewKeyUp="chkNewYear_PreviewKeyUp" dx:ThemeManager.ThemeName="Win11Light" x:Name="chkNewYear" Content="تقارير الفروع" Style="{StaticResource PermissionCheck}" IsChecked="{Binding branch_report, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,0" />
                                 </UniformGrid>
                             </Border>
                         </StackPanel>

@@ -1,5 +1,5 @@
 using MahApps.Metro.Controls;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Maintenance_app.Reports;
 using Microsoft.Reporting.WinForms;
 using System.Data;
@@ -17,6 +17,7 @@ public static class MaintenanceCompletionReport
         var table = new DataTable("tb1");
         for (int i = 1; i <= 30; i++) table.Columns.Add("elm" + i, typeof(string));
         var choices = new MaintenanceOrderState();
+        var reportTitles = MaintenanceBranchReportHeader.ForBranch(order.Branch_ID);
         foreach (var line in order.T_Emergency_MaintenanceCosts_Services.OrderBy(x => x.ID))
         {
             var row = table.NewRow();
@@ -25,6 +26,8 @@ public static class MaintenanceCompletionReport
             row["elm10"] = order.Emergency_MaintenanceCosts_No.ToString();
             row["elm12"] = order.Type is >= 0 and < 3 ? choices.DocumentTypes[order.Type.Value] : "";
             row["elm14"] = order.Branch?.Branch ?? App.Branch_Name ?? "";
+            row["elm15"] = reportTitles.DepartmentSignature;
+            row["elm16"] = reportTitles.UnitSignature;
             row["elm7"] = order.Location; row["elm8"] = order.T_Build?.Build ?? "";
             row["elm9"] = string.Join(" - ", order.T_Emp_Maints.OrderBy(x => x.id).Select(x => x.T_Employe?.Emp_Name));
             row["elm1"] = order.T_Service?.Serv_type ?? "";

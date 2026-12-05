@@ -554,6 +554,11 @@ Icon="pack://application:,,,/Maintenance_app;component/Resources/maintenance-cro
                             <iconPacks:PackIconMaterialDesign Kind="GroupAdd" Height="55" Margin="2,0,3,0" Width="38"/>
                         </MenuItem.Icon>
                     </MenuItem>
+                    <MenuItem x:Name="ObserverMenu" InputGestureText="Ctrl+Shift+O" Header="مراقب المنظومة" Background="#0D5EA6" BorderThickness="1,0,1,1" BorderBrush="{x:Null}" Foreground="White" Command="{x:Static local:MainWindow.OpenObserverMonitorCommand}" CommandTarget="{Binding ElementName=MainShell}">
+                        <MenuItem.Icon>
+                            <iconPacks:PackIconMaterialDesign Kind="FindInPage" Height="42" Margin="2,0,3,0" Width="32"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                     <MenuItem x:Name="cha" InputGestureText="F11" Header="تغيير كلمة المرور" Background="#0D5EA6" BorderThickness="1,0,1,1" BorderBrush="{x:Null}" Foreground="White" Command="{x:Static local:MainWindow.ChangePasswordCommand}" CommandTarget="{Binding ElementName=MainShell}">
                         <MenuItem.Icon>
                             <iconPacks:PackIconMaterialDesign Kind="Password" Height="55" Margin="2,0,3,0" Width="38"/>

@@ -2,7 +2,7 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
-using Maintenance_app.Models;
+using Maintenance_app.models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Maintenance_app.dbContext;
@@ -17,6 +17,12 @@ public partial class Maintenance_DabaseContext : DbContext
     public virtual DbSet<Backup_OrphanParts_20261030> Backup_OrphanParts_20261030s { get; set; }
 
     public virtual DbSet<Backup_OrphanServices_20261030> Backup_OrphanServices_20261030s { get; set; }
+
+    public virtual DbSet<SetupLegacyMigration> SetupLegacyMigrations { get; set; }
+
+    public virtual DbSet<SetupLegacyMissingEmployee> SetupLegacyMissingEmployees { get; set; }
+
+    public virtual DbSet<SetupLegacyServiceType> SetupLegacyServiceTypes { get; set; }
 
     public virtual DbSet<T_Branch> T_Branches { get; set; }
 
@@ -33,8 +39,6 @@ public partial class Maintenance_DabaseContext : DbContext
     public virtual DbSet<T_FinishedMaintenance> T_FinishedMaintenances { get; set; }
 
     public virtual DbSet<T_Location> T_Locations { get; set; }
-
-    public virtual DbSet<T_MaintenanceCost> T_MaintenanceCosts { get; set; }
 
     public virtual DbSet<T_MaintenanceCosts_Part> T_MaintenanceCosts_Parts { get; set; }
 
@@ -63,8 +67,6 @@ public partial class Maintenance_DabaseContext : DbContext
     public virtual DbSet<T_Service> T_Services { get; set; }
 
     public virtual DbSet<T_SystemUser> T_SystemUsers { get; set; }
-
-    public virtual DbSet<V_minst> V_minsts { get; set; }
 
     public virtual DbSet<v_chart> v_charts { get; set; }
 
@@ -100,6 +102,34 @@ public partial class Maintenance_DabaseContext : DbContext
                 .IsRequired()
                 .HasMaxLength(200);
             entity.Property(e => e.Statement)
+                .IsRequired()
+                .HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<SetupLegacyMigration>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("SetupLegacyMigration");
+
+            entity.Property(e => e.CompletedAt).HasPrecision(0);
+        });
+
+        modelBuilder.Entity<SetupLegacyMissingEmployee>(entity =>
+        {
+            entity.HasNoKey();
+
+            entity.Property(e => e.Location)
+                .IsRequired()
+                .HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<SetupLegacyServiceType>(entity =>
+        {
+            entity.HasKey(e => e.DetailID).HasName("PK__SetupLeg__135C314DCEE7A186");
+
+            entity.Property(e => e.DetailID).ValueGeneratedNever();
+            entity.Property(e => e.Location)
                 .IsRequired()
                 .HasMaxLength(200);
         });
@@ -142,7 +172,7 @@ public partial class Maintenance_DabaseContext : DbContext
             entity.HasOne(d => d.T_Location).WithMany(p => p.T_Emergency_MaintenanceCosts)
                 .HasForeignKey(d => new { d.Location, d.Location_ID, d.Branch_ID })
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_T_Emergency_MaintenanceCosts_T_Emergency_MaintenanceCosts");
+                .HasConstraintName("FK_T_Emergency_MaintenanceCosts_T_Locations");
 
             entity.HasOne(d => d.T_Build).WithMany(p => p.T_Emergency_MaintenanceCosts)
                 .HasForeignKey(d => new { d.Location, d.Location_ID, d.Branch_ID, d.Build_ID })
@@ -247,14 +277,6 @@ public partial class Maintenance_DabaseContext : DbContext
                 .HasConstraintName("FK_T_Locations_T_Branch");
         });
 
-        modelBuilder.Entity<T_MaintenanceCost>(entity =>
-        {
-            entity.HasKey(e => new { e.Location, e.Location_ID, e.Branch_ID, e.MaintenanceCosts_No });
-
-            entity.Property(e => e.Location).HasMaxLength(200);
-            entity.Property(e => e.ID).ValueGeneratedOnAdd();
-        });
-
         modelBuilder.Entity<T_MaintenanceCosts_Part>(entity =>
         {
             entity.HasKey(e => new { e.Location, e.Location_ID, e.Branch_ID, e.ID });
@@ -270,7 +292,7 @@ public partial class Maintenance_DabaseContext : DbContext
             entity.HasOne(d => d.T_Emergency_MaintenanceCost).WithMany(p => p.T_MaintenanceCosts_Parts)
                 .HasForeignKey(d => new { d.Location, d.Location_ID, d.Branch_ID, d.MaintenanceCosts_No })
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_T_MaintenanceCosts_Parts_T_MaintenanceCosts_Parts");
+                .HasConstraintName("FK_T_MaintenanceCosts_Parts_T_Emergency_MaintenanceCosts");
         });
 
         modelBuilder.Entity<T_Maintenance_Request>(entity =>
@@ -286,7 +308,10 @@ public partial class Maintenance_DabaseContext : DbContext
 
         modelBuilder.Entity<T_Maintenance_request_User>(entity =>
         {
-            entity.HasKey(e => e.User_ID);
+            // يطابق المفتاح المركب وفهرس التفرد المنشأين لجدول حسابات تطبيق طلب الصيانة.
+            entity.HasKey(e => new { e.User_ID, e.Location_ID, e.Location, e.Branch_ID });
+
+            entity.HasIndex(e => new { e.Location, e.Location_ID, e.Branch_ID, e.User_ID }, "UQ_T_Maintenance_request_Users").IsUnique();
 
             entity.Property(e => e.PC_ID)
                 .IsRequired()
@@ -297,6 +322,9 @@ public partial class Maintenance_DabaseContext : DbContext
             entity.Property(e => e.User_Name)
                 .IsRequired()
                 .HasMaxLength(100);
+            entity.Property(e => e.Location)
+                .IsRequired()
+                .HasMaxLength(200);
         });
 
         modelBuilder.Entity<T_ManNofiuser>(entity =>
@@ -401,10 +429,16 @@ public partial class Maintenance_DabaseContext : DbContext
             entity.Property(e => e.New_Value).HasMaxLength(250);
             entity.Property(e => e.Old_Value).HasMaxLength(250);
 
-            entity.HasOne(d => d.User).WithMany(p => p.T_Observers)
-                .HasForeignKey(d => d.User_id)
+            entity.HasOne(d => d.T_SystemUser).WithMany(p => p.T_Observers)
+                .HasPrincipalKey(p => new { p.Branch_ID, p.User_ID })
+                .HasForeignKey(d => new { d.Branch_ID, d.User_Nam })
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_T_Observer_T_SystemUser");
+
+            entity.HasOne(d => d.T_Location).WithMany(p => p.T_Observers)
+                .HasForeignKey(d => new { d.Location, d.Location_ID, d.Branch_ID })
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_T_Observer_T_Locations");
         });
 
         modelBuilder.Entity<T_Section>(entity =>
@@ -442,42 +476,12 @@ public partial class Maintenance_DabaseContext : DbContext
 
             entity.ToTable("T_SystemUser");
 
+            entity.HasIndex(e => new { e.Branch_ID, e.User_ID }, "UQ_T_SystemUser_Branch_UserName").IsUnique();
+
             entity.Property(e => e.PassWord).IsRequired();
             entity.Property(e => e.User_Name)
                 .IsRequired()
                 .HasMaxLength(50);
-        });
-
-        modelBuilder.Entity<V_minst>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToView("V_minst");
-
-            entity.Property(e => e.Build)
-                .IsRequired()
-                .HasMaxLength(50);
-            entity.Property(e => e.Serv_type).HasMaxLength(50);
-            entity.Property(e => e.Statement)
-                .IsRequired()
-                .HasMaxLength(200);
-            entity.Property(e => e.Type)
-                .HasMaxLength(6)
-                .IsUnicode(false);
-            entity.Property(e => e.manag)
-                .IsRequired()
-                .HasMaxLength(103);
-            entity.Property(e => e.mprice).HasColumnType("numeric(38, 6)");
-            entity.Property(e => e.mstate)
-                .IsRequired()
-                .HasMaxLength(14)
-                .IsUnicode(false);
-            entity.Property(e => e.mtype)
-                .HasMaxLength(6)
-                .IsUnicode(false);
-            entity.Property(e => e.names)
-                .IsRequired()
-                .HasMaxLength(4000);
         });
 
         modelBuilder.Entity<v_chart>(entity =>
